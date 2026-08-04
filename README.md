@@ -1,9 +1,16 @@
-# Estância do Lago — Marca, Domínios e Diagnóstico Digital
+# Estância do Lago — Projeto Up Digital
 
-Página de apresentação (HTML autônomo) com a plataforma de marca, análise de domínios e diagnóstico digital da **Estância do Lago**.
+Repositório de trabalho do projeto digital da **Estância do Lago** (Marabá–PA): parque à beira de
+lago privativo, com cozinha própria e casa de festas. Atendimento automatizado com IA, CRM, site e
+automação de conteúdo.
 
-## Visualização
+## Conteúdo
 
-A página está publicada via GitHub Pages e pode ser acessada como um link ao vivo (veja em *Settings → Pages* / seção **About** do repositório).
+| Arquivo | O que é | Ao vivo |
+|---|---|---|
+| `landing-estancia.html` | Landing page da Estância (identidade de marca + copy) | [ver](https://neto2023.github.io/estancia-do-lago/landing-estancia.html) |
+| `infraestrutura.html` | Documento de infraestrutura e plano de construção | [ver](https://neto2023.github.io/estancia-do-lago/infraestrutura.html) |
+| `index.html` | Página de Marca, Domínios e Diagnóstico Digital | [ver](https://neto2023.github.io/estancia-do-lago/) |
+| `REFERENCIA-BEACHPARK-E-WIREFRAME.md` | Benchmark Beach Park + wireframe da landing | — |
 
-O arquivo `index.html` é totalmente autônomo (estilos e recursos embutidos), podendo também ser aberto diretamente no navegador.
+Todas as páginas são publicadas via GitHub Pages.
