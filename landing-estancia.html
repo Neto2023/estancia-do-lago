@@ -32,8 +32,7 @@
   .nav{display:flex;align-items:center;justify-content:space-between;height:64px}
   .brand{display:flex;align-items:center;gap:10px;font-family:var(--disp);font-weight:600;
     font-size:20px;color:var(--verde)}
-  .seal{width:36px;height:36px;border-radius:50%;background:var(--verde);color:var(--dourado);
-    display:grid;place-items:center;font-family:var(--disp);font-size:15px;flex:none}
+  .seal{width:48px;height:48px;flex:none;object-fit:contain;filter:drop-shadow(0 1px 2px rgba(0,0,0,.15))}
   .nav-links{display:flex;gap:26px;font-size:15px;font-weight:500}
   .nav-links a{color:var(--verde)}
   .nav-links a:hover{color:var(--dourado-txt)}
@@ -164,7 +163,7 @@
 
 <header>
   <div class="wrap nav">
-    <a class="brand" href="#topo"><span class="seal">EL</span> Estância do Lago</a>
+    <a class="brand" href="#topo"><img class="seal" src="logo-estancia.png" alt="Selo Estância do Lago" width="48" height="48"> Estância do Lago</a>
     <nav class="nav-links">
       <a href="#fazer">O que tem</a>
       <a href="#comer">Cardápio</a>
@@ -337,7 +336,7 @@
   <div class="wrap">
     <div class="foot-grid">
       <div>
-        <div class="foot-brand">Estância do Lago</div>
+        <div style="display:flex;align-items:center;gap:12px"><img src="logo-estancia.png" alt="Selo Estância do Lago" width="60" height="60" style="width:60px;height:60px"><span class="foot-brand">Estância do Lago</span></div>
         <p style="margin-top:8px;max-width:34ch">Parque à beira de lago privativo, cozinha própria e casa de festas — em Marabá, no sudeste paraense.</p>
       </div>
       <div>
