@@ -49,15 +49,16 @@
   .ico{width:20px;height:20px;flex:none;stroke:currentColor;fill:none;stroke-width:1.8;
     stroke-linecap:round;stroke-linejoin:round}
 
-  .hero{position:relative;background:var(--verde);color:var(--creme);overflow:hidden}
-  .hero::after{content:"";position:absolute;top:-160px;right:-120px;width:520px;height:520px;
-    border-radius:50%;background:radial-gradient(circle,rgba(252,192,24,.28),transparent 62%);pointer-events:none}
-  .hero video,.hero .vfallback{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.28}
-  .hero .veil{position:absolute;inset:0;background:linear-gradient(180deg,var(--verde-70),var(--verde) 92%)}
-  .hero-inner{position:relative;z-index:2;padding:82px 0 64px}
+  .hero{position:relative;min-height:clamp(540px,84vh,760px);display:flex;flex-direction:column;
+    justify-content:flex-end;color:var(--creme);overflow:hidden;
+    background:radial-gradient(120% 90% at 78% 6%,rgba(252,192,24,.30),transparent 55%),linear-gradient(180deg,#12551f,var(--verde) 62%)}
+  .hero-media{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0}
+  .hero-scrim{position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(12,60,0,.30),rgba(12,60,0,.12) 42%,rgba(12,60,0,.9))}
+  .hero-inner{position:relative;z-index:2;padding:0 0 42px}
+  .facts-wrap{position:relative;z-index:2}
   .hero .eyebrow{color:var(--dourado)}
-  .hero h1{font-size:clamp(40px,7vw,74px);font-weight:500;margin:16px 0 0;letter-spacing:-.01em}
-  .hero .lead{font-size:clamp(18px,2.3vw,22px);max-width:34ch;margin:18px 0 30px;color:#f3ead6}
+  .hero h1{font-size:clamp(42px,7.5vw,82px);font-weight:500;margin:14px 0 0;letter-spacing:-.01em;text-shadow:0 2px 24px rgba(0,0,0,.28)}
+  .hero .lead{font-size:clamp(18px,2.3vw,22px);max-width:36ch;margin:18px 0 30px;color:#f4ecda;text-shadow:0 1px 14px rgba(0,0,0,.32)}
   .hero-cta{display:flex;flex-wrap:wrap;gap:12px}
 
   .facts{position:relative;z-index:2;display:grid;grid-template-columns:repeat(4,1fr);gap:1px;
@@ -178,7 +179,10 @@
 </header>
 
 <section class="hero" id="topo">
-  <div class="veil"></div>
+  <video class="hero-media" autoplay muted loop playsinline poster="assets/hero-lago.jpg" aria-hidden="true">
+    <source src="assets/hero-lago.mp4" type="video/mp4">
+  </video>
+  <div class="hero-scrim"></div>
   <div class="wrap hero-inner">
     <div class="eyebrow">Marabá–PA · Sábado e domingo</div>
     <h1>Onde o dia rende.</h1>
@@ -191,7 +195,7 @@
       <a class="btn btn-out" href="#fazer">Ver o que tem</a>
     </div>
   </div>
-  <div class="wrap"><div class="facts">
+  <div class="wrap facts-wrap"><div class="facts">
     <div class="fact"><svg class="ico" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg><div><b>Sáb e Dom</b><span>abre nos dois dias</span></div></div>
     <div class="fact"><svg class="ico" viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/></svg><div><b>R$ 30 / pessoa</b><span>até 12 anos não paga</span></div></div>
     <div class="fact"><svg class="ico" viewBox="0 0 24 24"><path d="M12 21c-4-4-7-7.5-7-11a7 7 0 0 1 14 0c0 3.5-3 7-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg><div><b>12 km do Geladinho</b><span>dá pra vir de carro comum</span></div></div>
