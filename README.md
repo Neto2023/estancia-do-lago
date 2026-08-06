@@ -11,6 +11,8 @@ automação de conteúdo.
 | `landing-estancia.html` | Landing page da Estância (identidade de marca + copy) | [ver](https://neto2023.github.io/estancia-do-lago/landing-estancia.html) |
 | `infraestrutura.html` | Documento de infraestrutura e plano de construção | [ver](https://neto2023.github.io/estancia-do-lago/infraestrutura.html) |
 | `mapeamento-beachpark.html` | Raio-X da infra do Beach Park (benchmark) + mapeamento pra Estância | [ver](https://neto2023.github.io/estancia-do-lago/mapeamento-beachpark.html) |
+| `base-conhecimento-ia.html` | Roteiro de levantamento da fonte de verdade da "IA do Lago" | [ver](https://neto2023.github.io/estancia-do-lago/base-conhecimento-ia.html) |
+| `formulario-levantamento.html` | Formulário pro dono preencher (respostas → WhatsApp / e-mail / copiar) | [ver](https://neto2023.github.io/estancia-do-lago/formulario-levantamento.html) |
 | `index.html` | Página de Marca, Domínios e Diagnóstico Digital | [ver](https://neto2023.github.io/estancia-do-lago/) |
 | `REFERENCIA-BEACHPARK-E-WIREFRAME.md` | Benchmark Beach Park + wireframe da landing | — |
 
