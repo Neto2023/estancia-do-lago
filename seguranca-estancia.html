@@ -1,0 +1,383 @@
+<style>
+  :root{
+    --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+    --mono:ui-monospace,"SF Mono","Cascadia Code","Segoe UI Mono",Menlo,Consolas,monospace;
+    --bg:#F5F8F6; --surface:#FFFFFF; --surface-2:#EDF3F0;
+    --ink:#0F201C; --muted:#566862; --faint:#7C8C87;
+    --border:#DCE5E1; --border-strong:#C4D2CD;
+    --accent:#0E7C6B; --accent-ink:#0B5D50; --amber:#9A6512;
+    --d-teal-bg:#E3F3EF; --d-teal-bd:#7FC9B8; --d-teal-ink:#0B5D50;
+    --d-amber-bg:#FBEFD8; --d-amber-bd:#E0B860; --d-amber-ink:#8A5A12;
+    --edge-bg:#FBE7E0; --edge-bd:#E0A48C; --edge-ink:#9E3C1C;
+    --shadow:0 1px 2px rgba(16,32,28,.04),0 8px 24px rgba(16,32,28,.05);
+  }
+  @media (prefers-color-scheme:dark){
+    :root{
+      --bg:#0C1312; --surface:#131D1B; --surface-2:#18241F;
+      --ink:#E9F1ED; --muted:#96A8A2; --faint:#748680;
+      --border:#233330; --border-strong:#31443F;
+      --accent:#3BCBB0; --accent-ink:#6FE3CC; --amber:#E6BE6E;
+      --d-teal-bg:#123A34; --d-teal-bd:#2E7D6E; --d-teal-ink:#7FE9D3;
+      --d-amber-bg:#382C13; --d-amber-bd:#7A5E24; --d-amber-ink:#E6BE6E;
+      --edge-bg:#38201A; --edge-bd:#7A4A34; --edge-ink:#E9A588;
+      --shadow:0 1px 2px rgba(0,0,0,.3),0 8px 24px rgba(0,0,0,.35);
+    }
+  }
+  :root[data-theme="dark"]{
+    --bg:#0C1312; --surface:#131D1B; --surface-2:#18241F;
+    --ink:#E9F1ED; --muted:#96A8A2; --faint:#748680;
+    --border:#233330; --border-strong:#31443F;
+    --accent:#3BCBB0; --accent-ink:#6FE3CC; --amber:#E6BE6E;
+    --d-teal-bg:#123A34; --d-teal-bd:#2E7D6E; --d-teal-ink:#7FE9D3;
+    --d-amber-bg:#382C13; --d-amber-bd:#7A5E24; --d-amber-ink:#E6BE6E;
+    --edge-bg:#38201A; --edge-bd:#7A4A34; --edge-ink:#E9A588;
+    --shadow:0 1px 2px rgba(0,0,0,.3),0 8px 24px rgba(0,0,0,.35);
+  }
+  :root[data-theme="light"]{
+    --bg:#F5F8F6; --surface:#FFFFFF; --surface-2:#EDF3F0;
+    --ink:#0F201C; --muted:#566862; --faint:#7C8C87;
+    --border:#DCE5E1; --border-strong:#C4D2CD;
+    --accent:#0E7C6B; --accent-ink:#0B5D50; --amber:#9A6512;
+    --d-teal-bg:#E3F3EF; --d-teal-bd:#7FC9B8; --d-teal-ink:#0B5D50;
+    --d-amber-bg:#FBEFD8; --d-amber-bd:#E0B860; --d-amber-ink:#8A5A12;
+    --edge-bg:#FBE7E0; --edge-bd:#E0A48C; --edge-ink:#9E3C1C;
+    --shadow:0 1px 2px rgba(16,32,28,.04),0 8px 24px rgba(16,32,28,.05);
+  }
+
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);
+    font-size:15.5px;line-height:1.62;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:860px;margin:0 auto;padding:56px 24px 96px}
+  .eyebrow{font-family:var(--mono);font-size:11.5px;letter-spacing:.14em;
+    text-transform:uppercase;color:var(--accent);font-weight:600}
+  h1{font-size:clamp(28px,4.6vw,38px);line-height:1.1;letter-spacing:-.02em;
+    margin:.5rem 0 .4rem;text-wrap:balance;font-weight:700}
+  .deck{font-size:17px;color:var(--muted);max-width:64ch;margin:0 0 1.3rem}
+  .meta{display:flex;flex-wrap:wrap;gap:6px 18px;font-family:var(--mono);
+    font-size:12px;color:var(--faint);padding-top:14px;border-top:1px solid var(--border)}
+  .meta b{color:var(--muted);font-weight:600}
+  h2{font-size:13px;font-family:var(--mono);text-transform:uppercase;letter-spacing:.1em;
+    color:var(--accent);margin:0 0 2px;font-weight:600}
+  .sec{margin-top:46px;padding-top:26px;border-top:1px solid var(--border)}
+  .sec > .lead{font-size:22px;font-weight:650;letter-spacing:-.01em;margin:0 0 14px;color:var(--ink);text-wrap:balance}
+  p{margin:0 0 12px}
+  a{color:var(--accent-ink)}
+  strong{font-weight:650}
+  .muted{color:var(--muted)}
+  code{font-family:var(--mono);font-size:.86em;background:var(--surface-2);padding:1px 5px;border-radius:5px}
+
+  .tldr{background:var(--surface);border:1px solid var(--border);border-left:3px solid var(--accent);
+    border-radius:12px;padding:16px 18px;box-shadow:var(--shadow);margin:18px 0 4px}
+  .tldr b{color:var(--ink)}
+
+  /* mapa em camadas */
+  .map{display:flex;flex-direction:column;margin:22px 0 6px}
+  .layer{border:1px solid;border-radius:12px;padding:12px 15px;box-shadow:var(--shadow)}
+  .layer .lhead{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:9px}
+  .layer .lname{font-weight:650;font-size:15px}
+  .layer .lnote{font-size:12.5px;color:var(--muted)}
+  .chips{display:flex;flex-wrap:wrap;gap:7px}
+  .chip{font-size:12.5px;font-family:var(--mono);padding:3px 9px;border-radius:999px;
+    border:1px solid;white-space:nowrap}
+  .flow{text-align:center;color:var(--faint);font-size:15px;line-height:1;padding:7px 0}
+  .visitor{align-self:center;background:var(--surface);border:1px solid var(--border-strong);
+    border-radius:999px;padding:7px 18px;font-weight:650;font-size:14px;box-shadow:var(--shadow)}
+
+  .l-edge{background:var(--edge-bg);border-color:var(--edge-bd)}
+  .l-edge .lname{color:var(--edge-ink)} .l-edge .chip{color:var(--edge-ink);border-color:var(--edge-bd);background:var(--surface)}
+  .l-origin{background:var(--d-teal-bg);border-color:var(--d-teal-bd)}
+  .l-origin .lname{color:var(--d-teal-ink)} .l-origin .chip{color:var(--d-teal-ink);border-color:var(--d-teal-bd);background:var(--surface)}
+
+  .legend{display:flex;gap:18px;flex-wrap:wrap;font-size:12.5px;color:var(--muted);
+    font-family:var(--mono);margin-top:14px}
+  .legend span{display:inline-flex;align-items:center;gap:7px}
+  .sw{width:12px;height:12px;border-radius:3px;border:1px solid}
+  .sw-edge{background:var(--edge-bg);border-color:var(--edge-bd)}
+  .sw-teal{background:var(--d-teal-bg);border-color:var(--d-teal-bd)}
+  .sw-amber{background:var(--d-amber-bg);border-color:var(--d-amber-bd)}
+
+  table{width:100%;border-collapse:collapse;margin:0;font-size:14px}
+  th,td{text-align:left;padding:10px 14px;border-bottom:1px solid var(--border);vertical-align:top}
+  thead th{font-family:var(--mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;
+    color:var(--faint);font-weight:600;border-bottom:1px solid var(--border-strong)}
+  tbody tr:last-child td{border-bottom:none}
+  .tbl-wrap{overflow-x:auto;border:1px solid var(--border);border-radius:12px;background:var(--surface);box-shadow:var(--shadow);margin:12px 0}
+  .pill{font-family:var(--mono);font-size:10.5px;letter-spacing:.05em;text-transform:uppercase;
+    font-weight:600;padding:2px 8px;border-radius:999px;border:1px solid;white-space:nowrap;display:inline-block}
+  .p-todo{color:var(--edge-ink);border-color:var(--edge-bd);background:var(--edge-bg)}
+  .p-done{color:var(--accent-ink);border-color:var(--d-teal-bd);background:var(--d-teal-bg)}
+  .p-edge{color:var(--amber);border-color:var(--d-amber-bd);background:var(--d-amber-bg)}
+
+  ul.clean{margin:8px 0 12px;padding-left:0;list-style:none}
+  ul.clean li{position:relative;padding-left:20px;margin:6px 0}
+  ul.clean li::before{content:"";position:absolute;left:2px;top:.62em;width:6px;height:6px;
+    border-radius:2px;background:var(--accent)}
+
+  /* passos numerados */
+  ol.steps{counter-reset:s;list-style:none;margin:14px 0 4px;padding:0}
+  ol.steps li{position:relative;padding:2px 0 14px 42px;margin:0}
+  ol.steps li::before{counter-increment:s;content:counter(s);position:absolute;left:0;top:0;
+    width:27px;height:27px;border-radius:8px;background:var(--d-teal-bg);color:var(--d-teal-ink);
+    border:1px solid var(--d-teal-bd);font-family:var(--mono);font-weight:700;font-size:13px;
+    display:grid;place-items:center}
+  ol.steps li b{font-weight:650}
+  ol.steps li .d{color:var(--muted);font-size:14px}
+
+  /* bloco de código */
+  .code{font-family:var(--mono);font-size:12.5px;line-height:1.62;white-space:pre;overflow-x:auto;
+    background:var(--surface-2);border:1px solid var(--border);border-radius:12px;
+    padding:15px 17px;margin:12px 0;color:var(--ink)}
+  .code .cm{color:var(--faint)}
+  .caption{font-size:12.5px;color:var(--faint);font-family:var(--mono);margin:-4px 0 16px}
+
+  /* checklist */
+  .check{background:var(--surface);border:1px solid var(--border);border-radius:12px;
+    padding:6px 18px;box-shadow:var(--shadow);margin:12px 0}
+  .check .grp{padding:14px 0;border-bottom:1px solid var(--border)}
+  .check .grp:last-child{border-bottom:none}
+  .check .gname{font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;
+    color:var(--accent);font-weight:600;margin-bottom:8px}
+  .check ul{list-style:none;margin:0;padding:0}
+  .check li{position:relative;padding:5px 0 5px 26px;font-size:14.5px}
+  .check li::before{content:"";position:absolute;left:2px;top:.55em;width:13px;height:13px;border-radius:4px;
+    border:1.5px solid var(--border-strong);background:var(--surface)}
+  .check li.ok::before{background:var(--accent);border-color:var(--accent);
+    box-shadow:inset 0 0 0 2px var(--surface)}
+
+  footer{margin-top:52px;padding-top:20px;border-top:1px solid var(--border);
+    font-size:12.5px;color:var(--faint);font-family:var(--mono);line-height:1.7}
+
+  @media (max-width:620px){.clusters{grid-template-columns:1fr}}
+</style>
+
+<div class="wrap">
+  <header>
+    <div class="eyebrow">Sistema de segurança &middot; plano de blindagem</div>
+    <h1>Estância do Lago — Blindagem da Borda</h1>
+    <p class="deck">A camada de segurança do site, inspirada no que o Beach Park roda por baixo — reduzida ao tamanho certo da Estância. A regra do benchmark era clara: o que protege não é a tecnologia, é a <strong>blindagem em volta</strong>. Aqui a gente parte de uma vantagem: a landing <strong>já é estática</strong>, então a superfície de ataque começa pequena — e a gente fecha o resto na borda, de graça.</p>
+    <div class="meta">
+      <span><b>Alvo</b> landing-estancia.html</span>
+      <span><b>Base</b> benchmark Beach Park</span>
+      <span><b>Borda</b> Cloudflare (plano grátis)</span>
+      <span><b>Data</b> 06/08/2026</span>
+    </div>
+  </header>
+
+  <section class="sec" style="border-top:none;margin-top:30px;padding-top:0">
+    <h2>Leitura em 10 segundos</h2>
+    <div class="tldr">
+      <p style="margin:0"><b>Três camadas, custo quase zero.</b> (1) <b>A página já se defende</b> — CSP, Referrer-Policy, honeypot anti-spam e consentimento LGPD já estão dentro do HTML. (2) <b>A borda fecha o resto</b> — Cloudflare grátis na frente: esconde o IP de origem, absorve DDoS, aplica WAF, força HTTPS e injeta os headers de segurança que meta-tag não cobre (HSTS, X-Frame-Options, X-Content-Type-Options, Permissions-Policy). (3) <b>O núcleo é minúsculo</b> — só a VPS do WhatsApp/IA fica sempre-ligada; o resto é estático. Menos coisa rodando = menos coisa pra invadir. O Beach Park precisa de CloudFront + Wordfence + orçamento porque carrega WordPress; a Estância pula o WordPress e chega no mesmo nível de disciplina com um clique de proxy.</p>
+    </div>
+  </section>
+
+  <section class="sec">
+    <h2>O desenho</h2>
+    <p class="lead">A pilha da Estância, em camadas</p>
+    <div class="map">
+      <div class="visitor">Visitante</div>
+      <div class="flow">&darr;</div>
+
+      <div class="layer l-edge">
+        <div class="lhead"><span class="lname">Borda &amp; Segurança</span><span class="lnote">Cloudflare grátis — a blindagem</span></div>
+        <div class="chips">
+          <span class="chip">Proxy (esconde origem)</span>
+          <span class="chip">Anti-DDoS</span>
+          <span class="chip">WAF (regras)</span>
+          <span class="chip">Always HTTPS + HSTS</span>
+          <span class="chip">Headers de segurança</span>
+          <span class="chip">Bot Fight Mode</span>
+          <span class="chip">Rate limit no form</span>
+          <span class="chip">Cache do estático</span>
+        </div>
+      </div>
+      <div class="flow">&darr;</div>
+
+      <div class="layer l-origin">
+        <div class="lhead"><span class="lname">Origem</span><span class="lnote">a landing — estática, sem servidor</span></div>
+        <div class="chips">
+          <span class="chip">HTML estático</span>
+          <span class="chip">CSP via meta</span>
+          <span class="chip">Referrer-Policy</span>
+          <span class="chip">honeypot anti-spam</span>
+          <span class="chip">consentimento LGPD</span>
+          <span class="chip">rel=noopener</span>
+          <span class="chip">zero superfície server-side</span>
+        </div>
+      </div>
+      <div class="flow">&darr; &nbsp;só o que precisa ficar 24h&nbsp; &darr;</div>
+
+      <div class="layer" style="background:var(--surface);border-color:var(--border)">
+        <div class="lhead"><span class="lname">Núcleo sempre-ligado (VPS pequena)</span><span class="lnote">isolado do site estático</span></div>
+        <div class="chips">
+          <span class="chip">WhatsApp / IA do Lago</span>
+          <span class="chip">PostgreSQL</span>
+          <span class="chip">firewall (só 443/22)</span>
+          <span class="chip">Asaas (pagamento, terceiro)</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="legend">
+      <span><i class="sw sw-edge"></i> borda &amp; segurança</span>
+      <span><i class="sw sw-teal"></i> origem própria</span>
+      <span><i class="sw sw-amber"></i> serviço de terceiro</span>
+    </div>
+  </section>
+
+  <section class="sec">
+    <h2>As duas metades</h2>
+    <p class="lead">O que a página já faz sozinha × o que só a borda resolve</p>
+    <p class="muted">Página estática tem um limite honesto: ela consegue declarar CSP e política de referência por <code>meta</code>, mas <strong>não consegue mandar headers HTTP de verdade</strong> (HSTS, X-Frame-Options, nosniff). Esses precisam vir de quem serve a resposta — e como a landing pode morar no GitHub Pages (que não deixa customizar header), quem assume esse papel é o <strong>Cloudflare na frente</strong>.</p>
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>Proteção</th><th>Contra o quê</th><th>Onde vive</th><th>Status</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Content-Security-Policy</strong></td><td>injeção de script / XSS / recurso não-autorizado</td><td>meta na página <span class="muted">(+ header na borda)</span></td><td><span class="pill p-done">na página</span></td></tr>
+          <tr><td><strong>Referrer-Policy</strong></td><td>vazar URL de origem pra terceiros</td><td>meta na página</td><td><span class="pill p-done">na página</span></td></tr>
+          <tr><td><strong>Honeypot no formulário</strong></td><td>spam de bot no orçamento de evento</td><td>campo-isca + trava no JS</td><td><span class="pill p-done">na página</span></td></tr>
+          <tr><td><strong>Consentimento LGPD</strong></td><td>ligar rastreamento sem opt-in</td><td>banner + flag na página</td><td><span class="pill p-done">na página</span></td></tr>
+          <tr><td><strong>rel="noopener"</strong></td><td>tabnabbing em links <code>target=_blank</code></td><td>atributo nos links</td><td><span class="pill p-done">na página</span></td></tr>
+          <tr><td><strong>HTTPS forçado + HSTS</strong></td><td>downgrade pra HTTP / interceptação</td><td>Cloudflare</td><td><span class="pill p-edge">na borda</span></td></tr>
+          <tr><td><strong>X-Content-Type-Options</strong></td><td>MIME sniffing</td><td>Cloudflare (header)</td><td><span class="pill p-edge">na borda</span></td></tr>
+          <tr><td><strong>X-Frame-Options / frame-ancestors</strong></td><td>clickjacking (site embutido em iframe)</td><td>Cloudflare (header)</td><td><span class="pill p-edge">na borda</span></td></tr>
+          <tr><td><strong>Permissions-Policy</strong></td><td>uso indevido de câmera/mic/geo</td><td>Cloudflare (header)</td><td><span class="pill p-edge">na borda</span></td></tr>
+          <tr><td><strong>WAF + Bot Fight + rate limit</strong></td><td>ataque automatizado, flood, scan</td><td>Cloudflare</td><td><span class="pill p-edge">na borda</span></td></tr>
+          <tr><td><strong>Esconder IP de origem + anti-DDoS</strong></td><td>ataque direto ao servidor</td><td>Cloudflare (proxy)</td><td><span class="pill p-edge">na borda</span></td></tr>
+          <tr><td><strong>Turnstile no formulário</strong></td><td>bot mais esperto (quando o form virar server-side)</td><td>Cloudflare Turnstile</td><td><span class="pill p-todo">quando houver backend</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="sec">
+    <h2>Passo a passo — a borda</h2>
+    <p class="lead">Cloudflare grátis, na ordem de fazer</p>
+    <p class="muted">Tudo abaixo cabe no plano gratuito. O pré-requisito é apontar o DNS do domínio pro Cloudflare (trocar os nameservers no registro do domínio) — a partir daí o tráfego passa por ele.</p>
+    <ol class="steps">
+      <li><b>Ligar o proxy (nuvem laranja)</b> <span class="d">— nos registros A/CNAME do site. Isso já esconde o IP de origem e coloca o anti-DDoS da Cloudflare na frente. Sem isso, nada abaixo vale.</span></li>
+      <li><b>SSL/TLS em "Full (strict)"</b> <span class="d">— criptografia ponta a ponta. Ligar <em>Always Use HTTPS</em>, <em>Automatic HTTPS Rewrites</em> e <em>Minimum TLS 1.2</em>.</span></li>
+      <li><b>HSTS</b> <span class="d">— em SSL/TLS &rarr; Edge Certificates &rarr; HSTS. <code>max-age</code> longo, incluir subdomínios. Faz o navegador recusar HTTP mesmo antes de tentar.</span></li>
+      <li><b>Headers de segurança via Transform Rules</b> <span class="d">— Rules &rarr; Transform Rules &rarr; <em>Modify Response Header</em>. Adicionar o conjunto abaixo (é o que a página estática não consegue mandar sozinha).</span></li>
+      <li><b>Bot Fight Mode</b> <span class="d">— Security &rarr; Bots. Liga de graça o desafio automático a bots conhecidos.</span></li>
+      <li><b>Regra de rate limit no formulário</b> <span class="d">— limitar requisições repetidas ao endpoint do orçamento (quando ele virar server-side). No estático de hoje, o honeypot já segura.</span></li>
+      <li><b>Cache do estático</b> <span class="d">— o HTML/CSS/imagens/vídeo servidos direto da borda: mais rápido e menos exposição da origem.</span></li>
+    </ol>
+  </section>
+
+  <section class="sec">
+    <h2>Headers de referência</h2>
+    <p class="lead">O conjunto que a borda injeta</p>
+    <p class="muted">Colar como regras de resposta no Cloudflare (ou, se o host permitir arquivo <code>_headers</code>, versão à direita). O CSP aqui é a versão <strong>header</strong> — mais forte que a <code>meta</code> porque aceita <code>frame-ancestors</code> e <code>report-uri</code>.</p>
+    <div class="code"><span class="cm"># Headers de segurança — resposta HTTP (todas as rotas)</span>
+Strict-Transport-Security: max-age=63072000; includeSubDomains; preload
+X-Content-Type-Options: nosniff
+X-Frame-Options: DENY
+Referrer-Policy: strict-origin-when-cross-origin
+Permissions-Policy: geolocation=(), camera=(), microphone=(), payment=()
+Cross-Origin-Opener-Policy: same-origin
+
+<span class="cm"># CSP — versão header (afinada aos recursos reais da landing)</span>
+Content-Security-Policy:
+  default-src 'self';
+  base-uri 'self';
+  object-src 'none';
+  frame-ancestors 'none';
+  img-src 'self' data:;
+  media-src 'self';
+  style-src 'self' 'unsafe-inline' https://fonts.googleapis.com;
+  font-src 'self' https://fonts.gstatic.com;
+  script-src 'self' 'unsafe-inline';
+  connect-src 'self';
+  form-action 'self';
+  upgrade-insecure-requests</div>
+    <p class="caption">Obs.: <code>'unsafe-inline'</code> é necessário porque o CSS e o pequeno script são embutidos na página. É aceitável num site de marketing estático; se um dia o JS sair pra arquivo próprio, dá pra trocar por <em>nonce</em> e endurecer.</p>
+    <p class="muted">Para host que lê arquivo <code>_headers</code> (Cloudflare Pages / Netlify), o mesmo conteúdo vai assim:</p>
+    <div class="code"><span class="cm"># _headers</span>
+/*
+  Strict-Transport-Security: max-age=63072000; includeSubDomains; preload
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: DENY
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: geolocation=(), camera=(), microphone=(), payment=()
+  Content-Security-Policy: default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'none'; img-src 'self' data:; media-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; script-src 'self' 'unsafe-inline'; connect-src 'self'; form-action 'self'; upgrade-insecure-requests</div>
+  </section>
+
+  <section class="sec">
+    <h2>Formulário &amp; anti-bot</h2>
+    <p class="lead">Onde o spam entra, e como fecha em etapas</p>
+    <ul class="clean">
+      <li><strong>Hoje (estático):</strong> o form de orçamento não tem backend — só monta uma mensagem e abre o WhatsApp. O <strong>honeypot</strong> (campo-isca invisível) já barra o bot bobo: se o campo vier preenchido, o envio é descartado sem alarde.</li>
+      <li><strong>Quando o form virar server-side</strong> (gravar lead direto no Postgres, sem depender do clique): subir pra <strong>Cloudflare Turnstile</strong> — o equivalente grátis e sem-atrito do reCAPTCHA Enterprise que o Beach Park usa — mais a regra de <strong>rate limit</strong> da borda.</li>
+      <li><strong>Sempre:</strong> validar e limitar tamanho dos campos no servidor antes de gravar. Nunca confiar no que veio do navegador.</li>
+    </ul>
+  </section>
+
+  <section class="sec">
+    <h2>Privacidade &amp; LGPD</h2>
+    <p class="lead">Consentimento antes de qualquer rastreamento</p>
+    <p>O benchmark carrega um zoológico de rastreadores (GA, Meta, TikTok, Hotjar, Criteo…) atrás de um OneTrust. A Estância corta pra <strong>só GA4 + Pixel Meta</strong>, e mesmo esses <strong>só ligam depois do aceite</strong>. O banner já está na página, com <strong>recusa do não-essencial por padrão</strong>: enquanto o visitante não clica "Aceitar", nada de analytics carrega. A função <code>loadAnalytics()</code> é o único ponto onde GA4/Pixel entram — e ela só roda com consentimento. Nada de dado pessoal em URL, nada de tag disparando às escondidas.</p>
+  </section>
+
+  <section class="sec">
+    <h2>Checklist de implantação</h2>
+    <p class="lead">O que está pronto e o que falta</p>
+    <div class="check">
+      <div class="grp">
+        <div class="gname">Já feito — dentro da página</div>
+        <ul>
+          <li class="ok">CSP via meta afinado aos recursos reais</li>
+          <li class="ok">Referrer-Policy (strict-origin-when-cross-origin)</li>
+          <li class="ok">Honeypot anti-spam no formulário de eventos</li>
+          <li class="ok">Banner de consentimento LGPD (recusa por padrão)</li>
+          <li class="ok">rel="noopener" em todos os target=_blank</li>
+          <li class="ok">Número pessoal fora do repo público (WhatsApp centralizado)</li>
+        </ul>
+      </div>
+      <div class="grp">
+        <div class="gname">Na borda — Cloudflare (quando apontar o DNS)</div>
+        <ul>
+          <li>Proxy ligado (esconde IP + anti-DDoS)</li>
+          <li>SSL Full (strict) + Always HTTPS + TLS 1.2 mín.</li>
+          <li>HSTS ligado</li>
+          <li>Headers de segurança via Transform Rules</li>
+          <li>Bot Fight Mode</li>
+          <li>Cache do estático</li>
+        </ul>
+      </div>
+      <div class="grp">
+        <div class="gname">Quando o formulário ganhar backend</div>
+        <ul>
+          <li>Cloudflare Turnstile no envio</li>
+          <li>Rate limit no endpoint do formulário</li>
+          <li>Validação + limite de tamanho no servidor</li>
+        </ul>
+      </div>
+      <div class="grp">
+        <div class="gname">Contínuo</div>
+        <ul>
+          <li>Renovação automática de certificado (Cloudflare cuida)</li>
+          <li>Ligar GA4/Pixel só via loadAnalytics(), pós-consentimento</li>
+          <li>Firewall da VPS do núcleo: abrir só o necessário (443/22)</li>
+          <li>Revisar CSP se entrar recurso externo novo (ex.: mapa embutido)</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <h2>Por que isso basta</h2>
+    <p class="lead">O eixo é a blindagem, não o tamanho do orçamento</p>
+    <ul class="clean">
+      <li>O Beach Park é seguro porque <strong>blindou</strong> um WordPress pesado — CloudFront, Wordfence, CSP gigante, orçamento de segurança. O risco dele mora no servidor que precisa ficar de pé.</li>
+      <li>A Estância <strong>não tem esse servidor na frente</strong>: a landing é estática. Some a superfície de ataque mais cara antes de gastar um centavo.</li>
+      <li>O que sobra — headers, HTTPS, WAF, anti-bot — a Cloudflare entrega <strong>de graça</strong>, com a mesma disciplina do gigante, num punhado de cliques.</li>
+      <li>O único ponto que fica exposto 24h é a VPS pequena do WhatsApp/IA — e ela é tratada à parte, com firewall fechado e sem o site pendurado nela.</li>
+    </ul>
+    <p>Mesma lição do benchmark, invertida a favor da Estância: <strong>não é a tecnologia que protege, é a blindagem — e a nossa começa barata porque a frente já é estática.</strong></p>
+  </section>
+
+  <footer>
+    Sistema de segurança &middot; Projeto Up Digital — Estância do Lago<br>
+    Blindagem inspirada no benchmark Beach Park &middot; borda em Cloudflare (plano gratuito) &middot; 06/08/2026 &middot; documento de trabalho
+  </footer>
+</div>
