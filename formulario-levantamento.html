@@ -1,0 +1,224 @@
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap');
+  :root{
+    --verde:#0C3C00; --verde2:#12551f; --dourado:#FCC018; --dourado-esc:#B8922A;
+    --creme:#FCF0D8; --branco:#FFFDF7; --grafite:#241F1A; --azul:#1B6C93;
+    --texto:#3a352e; --muted:#6f675b; --linha:#e7dcc4; --card:#ffffff;
+    --sans:'Inter',-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+    --serif:'Fraunces',Georgia,serif;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--creme);color:var(--texto);font-family:var(--sans);
+    font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased}
+  .top{background:var(--verde);color:var(--creme);padding:26px 20px 22px;text-align:center}
+  .top .selo{font-family:var(--serif);font-weight:700;font-size:13px;letter-spacing:.16em;
+    text-transform:uppercase;color:var(--dourado)}
+  .top h1{font-family:var(--serif);font-weight:600;font-size:clamp(22px,6vw,30px);
+    margin:6px 0 8px;line-height:1.12}
+  .top p{margin:0 auto;max-width:46ch;font-size:14px;color:#e9dcbe}
+  .wrap{max-width:640px;margin:0 auto;padding:20px 16px 130px}
+  .note{background:var(--branco);border:1px solid var(--linha);border-left:4px solid var(--dourado);
+    border-radius:12px;padding:14px 16px;font-size:14px;margin:16px 0 22px}
+  .block{background:var(--card);border:1px solid var(--linha);border-radius:14px;
+    padding:18px 18px 8px;margin:0 0 16px;box-shadow:0 1px 2px rgba(36,31,26,.04)}
+  .block > h2{font-family:var(--serif);font-weight:600;font-size:19px;color:var(--verde);
+    margin:0 0 2px;display:flex;align-items:center;gap:10px}
+  .block > h2 .n{display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;
+    background:var(--dourado);color:var(--grafite);border-radius:9px;font-size:14px;font-weight:700;font-family:var(--sans)}
+  .block > .sub{font-size:13px;color:var(--muted);margin:0 0 14px}
+  .field{margin:0 0 14px}
+  label.q{display:block;font-weight:600;font-size:14.5px;color:var(--grafite);margin-bottom:6px}
+  input[type=text],textarea{width:100%;font-family:var(--sans);font-size:15px;color:var(--grafite);
+    background:var(--branco);border:1px solid var(--linha);border-radius:10px;padding:11px 12px;line-height:1.5}
+  input[type=text]:focus,textarea:focus{outline:none;border-color:var(--dourado-esc);
+    box-shadow:0 0 0 3px rgba(252,192,24,.18)}
+  textarea{resize:vertical;min-height:80px}
+  ::placeholder{color:#b3a992}
+  .radios{display:flex;flex-wrap:wrap;gap:8px}
+  .radios label{flex:1;min-width:88px;text-align:center;border:1px solid var(--linha);border-radius:10px;
+    padding:9px 6px;font-size:14px;cursor:pointer;background:var(--branco);user-select:none}
+  .radios input{position:absolute;opacity:0;pointer-events:none}
+  .radios input:checked + span{font-weight:700}
+  .radios label:has(input:checked){border-color:var(--verde);background:#eef4e9;color:var(--verde)}
+  .regras-grid{display:grid;grid-template-columns:1fr;gap:12px}
+  .regra{display:flex;align-items:center;justify-content:space-between;gap:12px}
+  .regra .q{margin:0;flex:1}
+
+  .bar{position:fixed;left:0;right:0;bottom:0;background:rgba(12,60,0,.97);
+    padding:12px 14px calc(12px + env(safe-area-inset-bottom));display:flex;gap:8px;
+    box-shadow:0 -6px 24px rgba(0,0,0,.18);z-index:20}
+  .bar .wrapbar{max-width:640px;margin:0 auto;display:flex;gap:8px;width:100%}
+  .btn{flex:1;border:0;border-radius:11px;padding:13px 8px;font-family:var(--sans);font-weight:700;
+    font-size:14px;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px}
+  .btn-wa{background:#25D366;color:#04310f}
+  .btn-mail{background:var(--dourado);color:var(--grafite)}
+  .btn-copy{background:transparent;color:var(--creme);border:1px solid rgba(252,240,216,.5)}
+  .toast{position:fixed;left:50%;transform:translateX(-50%);bottom:86px;background:var(--grafite);
+    color:#fff;padding:10px 18px;border-radius:999px;font-size:14px;opacity:0;transition:opacity .25s;
+    pointer-events:none;z-index:30}
+  .toast.show{opacity:1}
+  @media (min-width:520px){.regras-grid{grid-template-columns:1fr 1fr}}
+</style>
+
+<div class="top">
+  <div class="selo">Estância do Lago</div>
+  <h1>Levantamento pra montar o atendimento digital</h1>
+  <p>Poucos minutos. Responda do seu jeito — o que não souber, deixa em branco. No fim, toque em um botão pra enviar.</p>
+</div>
+
+<div class="wrap">
+  <div class="note">
+    <strong>Pra quê isso?</strong> Suas respostas vão montar o <strong>cardápio digital</strong>, os preços, as regras e o robô de atendimento do WhatsApp/Instagram. Quanto mais real, melhor — e dá pra ajustar tudo depois.
+  </div>
+
+  <form id="f">
+    <div class="block">
+      <h2><span class="n">1</span> Funcionamento</h2>
+      <p class="sub">Quando abre e o básico de operar.</p>
+      <div class="field"><label class="q" for="dias">Dias e horários que abre (e muda em feriado?)</label><input type="text" id="dias" placeholder="Ex: sábado e domingo, 8h às 17h"></div>
+      <div class="field"><label class="q">Precisa reservar pra entrar, ou é só chegar?</label>
+        <div class="radios" data-name="reservar">
+          <label><input type="radio" name="reservar" value="Só chegar"><span>Só chegar</span></label>
+          <label><input type="radio" name="reservar" value="Precisa reservar"><span>Reservar</span></label>
+          <label><input type="radio" name="reservar" value="Depende"><span>Depende</span></label>
+        </div>
+      </div>
+      <div class="field"><label class="q" for="capacidade">Cabe quantas pessoas por dia? Costuma lotar?</label><input type="text" id="capacidade" placeholder="Ex: umas 300, lota no domingo"></div>
+      <div class="field"><label class="q" for="estac">Estacionamento (tem? é pago? cabe quantos carros?)</label><input type="text" id="estac" placeholder="Ex: gratuito, uns 80 carros"></div>
+    </div>
+
+    <div class="block">
+      <h2><span class="n">2</span> Preços de entrada</h2>
+      <p class="sub">Tudo que envolve valor pra entrar.</p>
+      <div class="field"><label class="q" for="entrada">Valor da entrada</label><input type="text" id="entrada" placeholder="Ex: R$ 30 por pessoa"></div>
+      <div class="field"><label class="q" for="crianca">Crianças não pagam até que idade?</label><input type="text" id="crianca" placeholder="Ex: até 12 anos grátis"></div>
+      <div class="field"><label class="q" for="meia">Meia-entrada ou desconto (idoso, grupo, PCD)?</label><input type="text" id="meia" placeholder="Ex: idoso paga meia; grupo acima de 20 tem desconto"></div>
+      <div class="field"><label class="q" for="pgto">Formas de pagamento na portaria</label><input type="text" id="pgto" placeholder="Ex: dinheiro, Pix e cartão"></div>
+    </div>
+
+    <div class="block">
+      <h2><span class="n">3</span> O que tem pra fazer</h2>
+      <p class="sub">As atrações — o "cabe todo mundo".</p>
+      <div class="field"><label class="q" for="atracoes">Liste tudo: lago (pode banhar?), piscina, playground, quiosques, churrasqueira, campo, trilha… e o que mais surpreende quem vai a primeira vez.</label><textarea id="atracoes" placeholder="Escreva à vontade"></textarea></div>
+    </div>
+
+    <div class="block">
+      <h2><span class="n">4</span> Cozinha / cardápio</h2>
+      <p class="sub">O diferencial da casa.</p>
+      <div class="field"><label class="q" for="pratos">Pratos que servem e o carro-chefe (com preço, se puder)</label><textarea id="pratos" placeholder="Ex: galinha caipira R$ 90 (serve 3), peixe frito, porções..."></textarea></div>
+      <div class="field"><label class="q" for="bebidas">Bebidas e faixa de preço</label><input type="text" id="bebidas" placeholder="Ex: refri R$6, cerveja R$8, suco R$7"></div>
+      <div class="field"><label class="q" for="comida_regra">Como funciona (comanda? self-service?) e pode levar comida/bebida de fora?</label><input type="text" id="comida_regra" placeholder="Ex: comanda; não pode trazer bebida de fora"></div>
+    </div>
+
+    <div class="block">
+      <h2><span class="n">5</span> Espaços &amp; locações</h2>
+      <p class="sub">O que dá pra alugar/reservar.</p>
+      <div class="field"><label class="q" for="espacos">Espaços que podem ser reservados — nome, capacidade e valor de cada</label><textarea id="espacos" placeholder="Ex: Quiosque grande (até 15 pessoas) R$ 150; Casa de festa (até 100) R$ 800"></textarea></div>
+      <div class="field"><label class="q" for="sinal_loc">Como é a reserva hoje? Pede sinal? Quanto?</label><input type="text" id="sinal_loc" placeholder="Ex: reserva no WhatsApp, sinal de 50%"></div>
+    </div>
+
+    <div class="block">
+      <h2><span class="n">6</span> Eventos</h2>
+      <p class="sub">Aniversário, casamento, confraternização, corporativo.</p>
+      <div class="field"><label class="q" for="eventos">Que eventos faz, capacidade máxima e o que inclui (espaço, buffet, som, estrutura)</label><textarea id="eventos" placeholder="Escreva à vontade"></textarea></div>
+      <div class="field"><label class="q" for="orcamento">Como faz o orçamento hoje e pede sinal pra segurar a data?</label><input type="text" id="orcamento" placeholder="Ex: depende do nº de pessoas; sinal de 30%"></div>
+    </div>
+
+    <div class="block">
+      <h2><span class="n">7</span> Regras da casa</h2>
+      <p class="sub">As perguntas de "pode ou não pode" que sempre aparecem.</p>
+      <div class="regras-grid" id="regras">
+        <div class="regra"><span class="q">Aceita animais?</span><div class="radios" data-name="animais"><label><input type="radio" name="animais" value="Sim"><span>Sim</span></label><label><input type="radio" name="animais" value="Não"><span>Não</span></label></div></div>
+        <div class="regra"><span class="q">Bebida de fora?</span><div class="radios" data-name="bebida_fora"><label><input type="radio" name="bebida_fora" value="Sim"><span>Sim</span></label><label><input type="radio" name="bebida_fora" value="Não"><span>Não</span></label></div></div>
+        <div class="regra"><span class="q">Som/caixa própria?</span><div class="radios" data-name="som"><label><input type="radio" name="som" value="Sim"><span>Sim</span></label><label><input type="radio" name="som" value="Não"><span>Não</span></label></div></div>
+        <div class="regra"><span class="q">Menor desacompanhado?</span><div class="radios" data-name="menor"><label><input type="radio" name="menor" value="Sim"><span>Sim</span></label><label><input type="radio" name="menor" value="Não"><span>Não</span></label></div></div>
+        <div class="regra"><span class="q">Acessível (cadeirante)?</span><div class="radios" data-name="acessivel"><label><input type="radio" name="acessivel" value="Sim"><span>Sim</span></label><label><input type="radio" name="acessivel" value="Não"><span>Não</span></label></div></div>
+        <div class="regra"><span class="q">Pode pernoitar/acampar?</span><div class="radios" data-name="pernoite"><label><input type="radio" name="pernoite" value="Sim"><span>Sim</span></label><label><input type="radio" name="pernoite" value="Não"><span>Não</span></label></div></div>
+      </div>
+      <div class="field" style="margin-top:14px"><label class="q" for="proibido">O que é proibido mesmo? (algo importante que o pessoal precisa saber)</label><input type="text" id="proibido" placeholder="Ex: proibido drone sem avisar, proibido vidro na área do lago"></div>
+    </div>
+
+    <div class="block">
+      <h2><span class="n">8</span> Como chegar</h2>
+      <p class="sub">Referência: Praia do Geladinho. Remove a última dúvida.</p>
+      <div class="field"><label class="q" for="local">Localização e ponto de referência</label><input type="text" id="local" placeholder="Ex: Nova Ipixuna, perto da Praia do Geladinho"></div>
+      <div class="field"><label class="q" for="distancia">Distância e tempo saindo de Marabá</label><input type="text" id="distancia" placeholder="Ex: uns 40 min de Marabá"></div>
+      <div class="field"><label class="q" for="estrada">Dá pra ir de carro comum? Estrada é asfalto ou terra? Chega na chuva?</label><input type="text" id="estrada" placeholder="Ex: carro comum chega; últimos 3km de terra, tranquilo na seca"></div>
+      <div class="field"><label class="q" for="maps">Link do Google Maps (se tiver)</label><input type="text" id="maps" placeholder="Cole aqui o link"></div>
+    </div>
+
+    <div class="block">
+      <h2><span class="n">9</span> O que mais te perguntam</h2>
+      <p class="sub">O ouro: o que você mais responde todo fim de semana.</p>
+      <div class="field"><label class="q" for="faqs">As 5–6 perguntas que mais chegam, com a resposta que você dá</label><textarea id="faqs" placeholder="Ex: 'pode levar criança?' — sim, até 12 é grátis. 'tem comida?' — sim, cozinha própria..."></textarea></div>
+      <div class="field"><label class="q" for="humano">Quando você PRECISA falar pessoalmente (não dá pra robô responder)?</label><input type="text" id="humano" placeholder="Ex: fechar valor de casamento, caso especial"></div>
+    </div>
+  </form>
+</div>
+
+<div class="bar">
+  <div class="wrapbar">
+    <button class="btn btn-copy" onclick="enviar('copy')">Copiar tudo</button>
+    <button class="btn btn-wa" onclick="enviar('wa')">WhatsApp</button>
+    <button class="btn btn-mail" onclick="enviar('mail')">E-mail</button>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+  var CAMPOS = [
+    ['1. FUNCIONAMENTO', [
+      ['dias','Dias/horários'], ['reservar','Precisa reservar'],
+      ['capacidade','Capacidade/dia'], ['estac','Estacionamento']
+    ]],
+    ['2. PREÇOS', [
+      ['entrada','Entrada'], ['crianca','Criança grátis até'],
+      ['meia','Meia/desconto'], ['pgto','Formas de pagamento']
+    ]],
+    ['3. O QUE TEM PRA FAZER', [ ['atracoes','Atrações'] ]],
+    ['4. CARDÁPIO', [
+      ['pratos','Pratos/carro-chefe'], ['bebidas','Bebidas'], ['comida_regra','Como funciona / comida de fora']
+    ]],
+    ['5. ESPAÇOS & LOCAÇÕES', [ ['espacos','Espaços e valores'], ['sinal_loc','Reserva / sinal'] ]],
+    ['6. EVENTOS', [ ['eventos','Eventos'], ['orcamento','Orçamento / sinal'] ]],
+    ['7. REGRAS', [
+      ['animais','Animais'], ['bebida_fora','Bebida de fora'], ['som','Som próprio'],
+      ['menor','Menor desacompanhado'], ['acessivel','Acessível'], ['pernoite','Pernoite'],
+      ['proibido','Proibido']
+    ]],
+    ['8. COMO CHEGAR', [
+      ['local','Localização'], ['distancia','Distância de Marabá'], ['estrada','Estrada/carro comum'], ['maps','Google Maps']
+    ]],
+    ['9. FAQ', [ ['faqs','Perguntas frequentes'], ['humano','Quando precisa humano'] ]]
+  ];
+  var RADIOS = {reservar:1,animais:1,bebida_fora:1,som:1,menor:1,acessivel:1,pernoite:1};
+
+  function valor(id){
+    if(RADIOS[id]){ var r=document.querySelector('input[name="'+id+'"]:checked'); return r?r.value:''; }
+    var el=document.getElementById(id); return el?el.value.trim():'';
+  }
+  function montarTexto(){
+    var out='*LEVANTAMENTO — ESTÂNCIA DO LAGO*\n';
+    CAMPOS.forEach(function(sec){
+      var linhas=[];
+      sec[1].forEach(function(c){ var v=valor(c[0]); if(v) linhas.push('• '+c[1]+': '+v); });
+      if(linhas.length){ out+='\n*'+sec[0]+'*\n'+linhas.join('\n')+'\n'; }
+    });
+    return out.trim();
+  }
+  function toast(msg){ var t=document.getElementById('toast'); t.textContent=msg; t.classList.add('show'); setTimeout(function(){t.classList.remove('show');},2200); }
+  function enviar(modo){
+    var txt=montarTexto();
+    if(txt.split('\n').length<3){ toast('Preencha algo antes de enviar 🙂'); return; }
+    if(modo==='copy'){
+      if(navigator.clipboard){ navigator.clipboard.writeText(txt).then(function(){toast('Copiado! Cole no WhatsApp, e-mail ou Drive');}); }
+      else { toast('Selecione e copie o texto'); }
+    } else if(modo==='wa'){
+      window.open('https://wa.me/?text='+encodeURIComponent(txt),'_blank');
+    } else if(modo==='mail'){
+      var to=['shearabaday','gmail','com'];
+      var dest=to[0]+String.fromCharCode(64)+to[1]+'.'+to[2];
+      window.location.href='mailto:'+dest+'?subject='+encodeURIComponent('Levantamento — Estância do Lago')+'&body='+encodeURIComponent(txt);
+    }
+  }
+</script>
