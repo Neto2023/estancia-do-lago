@@ -1,8 +1,8 @@
 # Estância do Lago — Projeto Up Digital
 
-Repositório de trabalho do projeto digital da **Estância do Lago** (Marabá–PA): parque à beira de
-lago privativo, com cozinha própria e casa de festas. Atendimento automatizado com IA, CRM, site e
-automação de conteúdo.
+Repositório de trabalho do projeto digital da **Estância do Lago** (Nova Ipixuna–PA; acesso pela
+Praia do Geladinho, em Marabá): parque à beira de lago privativo, com cozinha própria e casa de
+festas. Atendimento automatizado com IA, CRM, site e automação de conteúdo.
 
 ## Conteúdo
 
