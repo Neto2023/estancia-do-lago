@@ -1,0 +1,436 @@
+<style>
+  :root{
+    --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+    --mono:ui-monospace,"SF Mono","Cascadia Code","Segoe UI Mono",Menlo,Consolas,monospace;
+    --bg:#F5F8F6; --surface:#FFFFFF; --surface-2:#EDF3F0;
+    --ink:#0F201C; --muted:#566862; --faint:#7C8C87;
+    --border:#DCE5E1; --border-strong:#C4D2CD;
+    --accent:#0E7C6B; --accent-ink:#0B5D50;
+    --amber-bg:#FBEFD8; --amber-bd:#E0B860; --amber-ink:#8A5A12;
+    --red-bg:#FBE9E7; --red-bd:#E0A79E; --red-ink:#9A3B2C;
+    --shadow:0 1px 2px rgba(16,32,28,.04),0 8px 24px rgba(16,32,28,.05);
+  }
+  @media (prefers-color-scheme:dark){
+    :root{
+      --bg:#0C1312; --surface:#131D1B; --surface-2:#18241F;
+      --ink:#E9F1ED; --muted:#96A8A2; --faint:#748680;
+      --border:#233330; --border-strong:#31443F;
+      --accent:#3BCBB0; --accent-ink:#6FE3CC;
+      --amber-bg:#382C13; --amber-bd:#7A5E24; --amber-ink:#E6BE6E;
+      --red-bg:#3A1E18; --red-bd:#7A3B2E; --red-ink:#E8A597;
+      --shadow:0 1px 2px rgba(0,0,0,.3),0 8px 24px rgba(0,0,0,.35);
+    }
+  }
+  :root[data-theme="dark"]{
+    --bg:#0C1312; --surface:#131D1B; --surface-2:#18241F;
+    --ink:#E9F1ED; --muted:#96A8A2; --faint:#748680;
+    --border:#233330; --border-strong:#31443F;
+    --accent:#3BCBB0; --accent-ink:#6FE3CC;
+    --amber-bg:#382C13; --amber-bd:#7A5E24; --amber-ink:#E6BE6E;
+    --red-bg:#3A1E18; --red-bd:#7A3B2E; --red-ink:#E8A597;
+    --shadow:0 1px 2px rgba(0,0,0,.3),0 8px 24px rgba(0,0,0,.35);
+  }
+  :root[data-theme="light"]{
+    --bg:#F5F8F6; --surface:#FFFFFF; --surface-2:#EDF3F0;
+    --ink:#0F201C; --muted:#566862; --faint:#7C8C87;
+    --border:#DCE5E1; --border-strong:#C4D2CD;
+    --accent:#0E7C6B; --accent-ink:#0B5D50;
+    --amber-bg:#FBEFD8; --amber-bd:#E0B860; --amber-ink:#8A5A12;
+    --red-bg:#FBE9E7; --red-bd:#E0A79E; --red-ink:#9A3B2C;
+    --shadow:0 1px 2px rgba(16,32,28,.04),0 8px 24px rgba(16,32,28,.05);
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);
+    font-size:15.5px;line-height:1.62;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:900px;margin:0 auto;padding:56px 24px 96px}
+  .eyebrow{font-family:var(--mono);font-size:11.5px;letter-spacing:.14em;
+    text-transform:uppercase;color:var(--accent);font-weight:600}
+  h1{font-size:clamp(28px,4.6vw,36px);line-height:1.12;letter-spacing:-.02em;
+    margin:.5rem 0 .4rem;text-wrap:balance;font-weight:700}
+  .deck{font-size:17px;color:var(--muted);max-width:64ch;margin:0 0 1.2rem}
+  .meta{display:flex;flex-wrap:wrap;gap:6px 18px;font-family:var(--mono);
+    font-size:12px;color:var(--faint);padding-top:14px;border-top:1px solid var(--border)}
+  .meta b{color:var(--muted);font-weight:600}
+  h2{font-size:13px;font-family:var(--mono);text-transform:uppercase;letter-spacing:.1em;
+    color:var(--accent);margin:0 0 2px;font-weight:600}
+  .sec{margin-top:38px;padding-top:24px;border-top:1px solid var(--border)}
+  .sec > .lead{font-size:20px;font-weight:650;letter-spacing:-.01em;margin:0 0 4px;color:var(--ink)}
+  .sec > .hint{font-size:13px;color:var(--faint);margin:0 0 14px}
+  p{margin:0 0 12px}
+  strong{font-weight:650}
+  .muted{color:var(--muted)}
+  code{font-family:var(--mono);font-size:.86em;background:var(--surface-2);padding:1px 5px;border-radius:5px}
+  .tldr{background:var(--surface);border:1px solid var(--border);border-left:3px solid var(--accent);
+    border-radius:12px;padding:16px 18px;box-shadow:var(--shadow);margin:16px 0 4px}
+  .num{display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;
+    border-radius:7px;background:var(--amber-bg);color:var(--amber-ink);border:1px solid var(--amber-bd);
+    font-family:var(--mono);font-size:12px;font-weight:700;margin-right:8px;vertical-align:2px}
+
+  /* ER diagram */
+  .lane{margin:18px 0}
+  .lane-h{font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;
+    color:var(--faint);margin:0 0 8px;font-weight:600}
+  .ents{display:grid;grid-template-columns:repeat(auto-fill,minmax(215px,1fr));gap:12px}
+  .ent{background:var(--surface);border:1px solid var(--border-strong);border-radius:11px;
+    box-shadow:var(--shadow);overflow:hidden}
+  .ent > .name{font-family:var(--mono);font-size:13px;font-weight:700;color:var(--accent-ink);
+    padding:9px 12px;background:var(--surface-2);border-bottom:1px solid var(--border)}
+  .ent ul{list-style:none;margin:0;padding:6px 0}
+  .ent li{display:flex;justify-content:space-between;gap:8px;padding:3px 12px;
+    font-family:var(--mono);font-size:11.6px;line-height:1.5}
+  .ent li .col{color:var(--ink)}
+  .ent li .ty{color:var(--faint)}
+  .ent li.k .col{color:var(--accent);font-weight:700}
+  .ent li.f .col{color:var(--amber-ink)}
+  .badge{font-family:var(--mono);font-size:9px;font-weight:700;padding:0 4px;border-radius:4px;
+    letter-spacing:.04em;margin-left:5px;vertical-align:1px}
+  .badge.pk{background:var(--amber-bg);color:var(--amber-ink);border:1px solid var(--amber-bd)}
+  .badge.fk{background:var(--surface-2);color:var(--muted);border:1px solid var(--border-strong)}
+  .badge.uq{background:var(--red-bg);color:var(--red-ink);border:1px solid var(--red-bd)}
+
+  /* SQL block */
+  .code{background:var(--surface);border:1px solid var(--border-strong);border-radius:12px;
+    box-shadow:var(--shadow);overflow:hidden;margin:12px 0}
+  .code .bar{display:flex;align-items:center;gap:8px;padding:9px 14px;background:var(--surface-2);
+    border-bottom:1px solid var(--border);font-family:var(--mono);font-size:11.5px;
+    letter-spacing:.08em;text-transform:uppercase;color:var(--faint)}
+  .code .bar b{color:var(--accent);font-weight:600}
+  .code pre{margin:0;padding:16px 18px;font-family:var(--mono);font-size:12.4px;line-height:1.7;
+    color:var(--ink);white-space:pre;overflow-x:auto}
+  .code pre .c{color:var(--faint)}
+  .code pre .kw{color:var(--accent-ink);font-weight:600}
+
+  table{width:100%;border-collapse:collapse;margin:10px 0;font-size:13.5px}
+  th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--border);vertical-align:top}
+  th{font-family:var(--mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;
+    color:var(--faint);font-weight:600}
+  td b{color:var(--ink)}
+  td code{white-space:nowrap}
+
+  ul.do{list-style:none;margin:6px 0;padding:0}
+  ul.do li{position:relative;padding:8px 12px 8px 34px;margin:7px 0;font-size:14px}
+  ul.do li::before{content:"→";position:absolute;left:8px;top:8px;font-weight:800;color:var(--accent);
+    font-family:var(--mono)}
+
+  footer{margin-top:48px;padding-top:20px;border-top:1px solid var(--border);
+    font-size:12.5px;color:var(--faint);font-family:var(--mono);line-height:1.7}
+  @media (max-width:600px){.ents{grid-template-columns:1fr}}
+</style>
+
+<div class="wrap">
+  <header>
+    <div class="eyebrow">Modelo de dados &middot; fonte de verdade</div>
+    <h1>Schema do banco — Estância do Lago</h1>
+    <p class="deck">As tabelas do PostgreSQL onde a IA do Lago lê e escreve tudo. Este é o coração do Cérebro: se está aqui, é verdade; se não está, não existe. O diagrama mostra o desenho; o SQL no fim cria o banco inteiro, pronto pra rodar.</p>
+    <div class="meta">
+      <span><b>Projeto</b> Estância do Lago</span>
+      <span><b>Banco</b> PostgreSQL 15+</span>
+      <span><b>Vive em</b> Cérebro (VPS-B)</span>
+      <span><b>Rascunho</b> v1 &middot; 06/08/2026</span>
+    </div>
+  </header>
+
+  <section class="sec" style="border-top:none;margin-top:26px;padding-top:0">
+    <div class="tldr">
+      <p style="margin:0 0 8px"><strong>Em uma frase:</strong> nove tabelas em três blocos — <strong>Conteúdo</strong> (o que a IA responde), <strong>Comercial</strong> (o que ela vende e cobra) e <strong>CRM</strong> (com quem ela fala). Cada ferramenta da spec bate direto em uma ou duas delas.</p>
+      <p style="margin:0" class="muted">Desenhado <strong>membership-ready</strong>: a tabela <code>assinatura</code> já existe pro passaporte futuro, sem precisar remodelar quando os chalés chegarem.</p>
+    </div>
+  </section>
+
+  <!-- 1. Diagrama -->
+  <section class="sec">
+    <h2>Bloco 1</h2>
+    <p class="lead"><span class="num">1</span>O desenho</p>
+    <p class="hint">Nove tabelas. <span class="badge pk">PK</span> chave primária · <span class="badge fk">FK</span> aponta pra outra tabela · <span class="badge uq">UQ</span> valor único.</p>
+
+    <div class="lane">
+      <p class="lane-h">Conteúdo — o que a IA responde</p>
+      <div class="ents">
+        <div class="ent">
+          <div class="name">base_conhecimento</div>
+          <ul>
+            <li class="k"><span class="col">id<span class="badge pk">PK</span></span><span class="ty">bigint</span></li>
+            <li><span class="col">topico</span><span class="ty">text</span></li>
+            <li><span class="col">titulo</span><span class="ty">text</span></li>
+            <li><span class="col">conteudo</span><span class="ty">text</span></li>
+            <li><span class="col">ativo</span><span class="ty">bool</span></li>
+          </ul>
+        </div>
+        <div class="ent">
+          <div class="name">cardapio_item</div>
+          <ul>
+            <li class="k"><span class="col">id<span class="badge pk">PK</span></span><span class="ty">bigint</span></li>
+            <li><span class="col">categoria</span><span class="ty">text</span></li>
+            <li><span class="col">nome</span><span class="ty">text</span></li>
+            <li><span class="col">preco</span><span class="ty">numeric</span></li>
+            <li><span class="col">disponivel</span><span class="ty">bool</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="lane">
+      <p class="lane-h">Comercial — o que ela vende e cobra</p>
+      <div class="ents">
+        <div class="ent">
+          <div class="name">produto</div>
+          <ul>
+            <li class="k"><span class="col">id<span class="badge pk">PK</span></span><span class="ty">bigint</span></li>
+            <li><span class="col">tipo</span><span class="ty">text</span></li>
+            <li><span class="col">nome</span><span class="ty">text</span></li>
+            <li><span class="col">valor</span><span class="ty">numeric</span></li>
+            <li><span class="col">publico</span><span class="ty">pf/pj</span></li>
+          </ul>
+        </div>
+        <div class="ent">
+          <div class="name">pedido</div>
+          <ul>
+            <li class="k"><span class="col">id<span class="badge pk">PK</span></span><span class="ty">bigint</span></li>
+            <li class="f"><span class="col">lead_id<span class="badge fk">FK</span></span><span class="ty">bigint</span></li>
+            <li class="f"><span class="col">produto_id<span class="badge fk">FK</span></span><span class="ty">bigint</span></li>
+            <li><span class="col">status</span><span class="ty">text</span></li>
+            <li><span class="col">asaas_cobranca_id<span class="badge uq">UQ</span></span><span class="ty">text</span></li>
+          </ul>
+        </div>
+        <div class="ent">
+          <div class="name">voucher</div>
+          <ul>
+            <li class="k"><span class="col">id<span class="badge pk">PK</span></span><span class="ty">bigint</span></li>
+            <li class="f"><span class="col">pedido_id<span class="badge fk">FK</span></span><span class="ty">bigint</span></li>
+            <li><span class="col">codigo<span class="badge uq">UQ</span></span><span class="ty">text</span></li>
+            <li><span class="col">status</span><span class="ty">text</span></li>
+            <li><span class="col">usado_em</span><span class="ty">tstz</span></li>
+          </ul>
+        </div>
+        <div class="ent">
+          <div class="name">reserva</div>
+          <ul>
+            <li class="k"><span class="col">id<span class="badge pk">PK</span></span><span class="ty">bigint</span></li>
+            <li class="f"><span class="col">lead_id<span class="badge fk">FK</span></span><span class="ty">bigint</span></li>
+            <li class="f"><span class="col">pedido_id<span class="badge fk">FK</span></span><span class="ty">bigint</span></li>
+            <li><span class="col">espaco / data</span><span class="ty">text/date</span></li>
+            <li><span class="col">status</span><span class="ty">text</span></li>
+          </ul>
+        </div>
+        <div class="ent">
+          <div class="name">assinatura <span style="font-weight:400;color:var(--faint)">· futuro</span></div>
+          <ul>
+            <li class="k"><span class="col">id<span class="badge pk">PK</span></span><span class="ty">bigint</span></li>
+            <li class="f"><span class="col">lead_id<span class="badge fk">FK</span></span><span class="ty">bigint</span></li>
+            <li class="f"><span class="col">produto_id<span class="badge fk">FK</span></span><span class="ty">bigint</span></li>
+            <li><span class="col">status</span><span class="ty">text</span></li>
+            <li><span class="col">proxima_cobranca</span><span class="ty">date</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="lane">
+      <p class="lane-h">CRM — com quem ela fala</p>
+      <div class="ents">
+        <div class="ent">
+          <div class="name">lead</div>
+          <ul>
+            <li class="k"><span class="col">id<span class="badge pk">PK</span></span><span class="ty">bigint</span></li>
+            <li><span class="col">nome</span><span class="ty">text</span></li>
+            <li><span class="col">telefone<span class="badge uq">UQ</span></span><span class="ty">text</span></li>
+            <li><span class="col">origem</span><span class="ty">text</span></li>
+            <li><span class="col">consentimento_lgpd</span><span class="ty">bool</span></li>
+          </ul>
+        </div>
+        <div class="ent">
+          <div class="name">atendimento</div>
+          <ul>
+            <li class="k"><span class="col">id<span class="badge pk">PK</span></span><span class="ty">bigint</span></li>
+            <li class="f"><span class="col">lead_id<span class="badge fk">FK</span></span><span class="ty">bigint</span></li>
+            <li><span class="col">status</span><span class="ty">bot/humano</span></li>
+            <li><span class="col">motivo</span><span class="ty">text</span></li>
+            <li><span class="col">atribuido_a</span><span class="ty">text</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. Ferramenta → tabela -->
+  <section class="sec">
+    <p class="lead"><span class="num">2</span>Cada ferramenta na sua tabela</p>
+    <p class="hint">A ponte com a spec: o que cada função da IA lê ou escreve.</p>
+    <table>
+      <tr><th>Ferramenta (spec)</th><th>Faz o quê no banco</th></tr>
+      <tr><td><code>consultar_base</code></td><td><b>lê</b> base_conhecimento, cardapio_item e produto (preços)</td></tr>
+      <tr><td><code>registrar_lead</code></td><td><b>grava/atualiza</b> lead (upsert pelo telefone)</td></tr>
+      <tr><td><code>consultar_disponibilidade</code></td><td><b>lê</b> reserva (data + espaço já ocupados)</td></tr>
+      <tr><td><code>gerar_cobranca_pix</code></td><td><b>cria</b> pedido com status <code>aguardando</code> + guarda o id do Asaas</td></tr>
+      <tr><td>webhook Asaas "pago"</td><td><b>atualiza</b> pedido → <code>confirmado</code>, <b>cria</b> voucher (e confirma reserva/assinatura)</td></tr>
+      <tr><td><code>enviar_localizacao</code></td><td><b>lê</b> base_conhecimento (tópico localizacao)</td></tr>
+      <tr><td><code>escalar_humano</code></td><td><b>cria/atualiza</b> atendimento → status <code>humano</code></td></tr>
+    </table>
+  </section>
+
+  <!-- 3. Convenções -->
+  <section class="sec">
+    <p class="lead"><span class="num">3</span>Convenções (por que assim)</p>
+    <p class="hint">Decisões de modelagem que valem pra tabela toda.</p>
+    <ul class="do">
+      <li><strong>Dinheiro é <code>numeric(10,2)</code></strong>, nunca float — centavo não pode arredondar sozinho.</li>
+      <li><strong>Tempo é <code>timestamptz</code></strong> (com fuso) — servidor em UTC, exibe no horário do Pará.</li>
+      <li><strong>Status é texto com <code>CHECK</code></strong> — o banco recusa um status inválido, a IA não inventa estado.</li>
+      <li><strong>ID do Asaas guardado e único</strong> em <code>pedido</code> — pra reconciliar o webhook sem duplicar cobrança.</li>
+      <li><strong>Voucher só nasce com pedido confirmado</strong> — nunca há voucher válido sem dinheiro na conta.</li>
+      <li><strong><code>assinatura</code> já existe</strong> — o passaporte futuro não pede reforma do banco.</li>
+    </ul>
+  </section>
+
+  <!-- 4. SQL -->
+  <section class="sec">
+    <p class="lead"><span class="num">4</span>O SQL de criação</p>
+    <p class="hint">Roda inteiro, na ordem. Cria o banco do zero.</p>
+    <div class="code">
+      <div class="bar"><b>schema.sql</b> &middot; PostgreSQL 15+</div>
+<pre><span class="c">-- Extensão para gerar código de voucher aleatório</span>
+<span class="kw">CREATE EXTENSION IF NOT EXISTS</span> pgcrypto;
+
+<span class="c">-- ═══ CONTEÚDO ═══════════════════════════════════════════</span>
+
+<span class="c">-- Fonte de verdade que a IA lê (consultar_base)</span>
+<span class="kw">CREATE TABLE</span> base_conhecimento (
+  id            bigint <span class="kw">GENERATED ALWAYS AS IDENTITY PRIMARY KEY</span>,
+  topico        text <span class="kw">NOT NULL CHECK</span> (topico <span class="kw">IN</span>
+                ('horario','preco','atracoes','cardapio',
+                 'regras','localizacao','evento','faq')),
+  titulo        text <span class="kw">NOT NULL</span>,
+  conteudo      text <span class="kw">NOT NULL</span>,
+  ordem         int  <span class="kw">NOT NULL DEFAULT</span> 0,
+  ativo         boolean <span class="kw">NOT NULL DEFAULT</span> true,
+  atualizado_em timestamptz <span class="kw">NOT NULL DEFAULT</span> now()
+);
+<span class="kw">CREATE INDEX</span> idx_base_topico <span class="kw">ON</span> base_conhecimento (topico)
+  <span class="kw">WHERE</span> ativo;
+
+<span class="c">-- Cardápio digital (estruturado, com preço)</span>
+<span class="kw">CREATE TABLE</span> cardapio_item (
+  id         bigint <span class="kw">GENERATED ALWAYS AS IDENTITY PRIMARY KEY</span>,
+  categoria  text <span class="kw">NOT NULL</span>,
+  nome       text <span class="kw">NOT NULL</span>,
+  descricao  text,
+  preco      numeric(10,2) <span class="kw">NOT NULL</span>,
+  disponivel boolean <span class="kw">NOT NULL DEFAULT</span> true,
+  ordem      int <span class="kw">NOT NULL DEFAULT</span> 0
+);
+
+<span class="c">-- ═══ COMERCIAL ══════════════════════════════════════════</span>
+
+<span class="c">-- Catálogo: entrada, pacote, sinal de evento, assinatura</span>
+<span class="kw">CREATE TABLE</span> produto (
+  id        bigint <span class="kw">GENERATED ALWAYS AS IDENTITY PRIMARY KEY</span>,
+  tipo      text <span class="kw">NOT NULL CHECK</span> (tipo <span class="kw">IN</span>
+            ('entrada','pacote','sinal_evento','assinatura')),
+  nome      text <span class="kw">NOT NULL</span>,
+  descricao text,
+  valor     numeric(10,2) <span class="kw">NOT NULL</span>,
+  publico   text <span class="kw">NOT NULL DEFAULT</span> 'ambos'
+            <span class="kw">CHECK</span> (publico <span class="kw">IN</span> ('pf','pj','ambos')),
+  ativo     boolean <span class="kw">NOT NULL DEFAULT</span> true,
+  criado_em timestamptz <span class="kw">NOT NULL DEFAULT</span> now()
+);
+
+<span class="c">-- Contato / CRM (registrar_lead)</span>
+<span class="kw">CREATE TABLE</span> lead (
+  id                 bigint <span class="kw">GENERATED ALWAYS AS IDENTITY PRIMARY KEY</span>,
+  nome               text,
+  telefone           text <span class="kw">NOT NULL UNIQUE</span>,   <span class="c">-- whatsapp E.164</span>
+  origem             text,                    <span class="c">-- whatsapp/instagram/site</span>
+  interesse          text,
+  consentimento_lgpd boolean <span class="kw">NOT NULL DEFAULT</span> false,
+  primeiro_contato   timestamptz <span class="kw">NOT NULL DEFAULT</span> now(),
+  ultimo_contato     timestamptz <span class="kw">NOT NULL DEFAULT</span> now(),
+  observacao         text
+);
+
+<span class="c">-- Pedido / cobrança (gerar_cobranca_pix + webhook)</span>
+<span class="kw">CREATE TABLE</span> pedido (
+  id                bigint <span class="kw">GENERATED ALWAYS AS IDENTITY PRIMARY KEY</span>,
+  lead_id           bigint <span class="kw">NOT NULL REFERENCES</span> lead(id),
+  produto_id        bigint <span class="kw">REFERENCES</span> produto(id),
+  descricao         text <span class="kw">NOT NULL</span>,
+  valor             numeric(10,2) <span class="kw">NOT NULL</span>,
+  tipo              text <span class="kw">NOT NULL CHECK</span> (tipo <span class="kw">IN</span>
+                    ('entrada','pacote','sinal')),
+  status            text <span class="kw">NOT NULL DEFAULT</span> 'aguardando'
+                    <span class="kw">CHECK</span> (status <span class="kw">IN</span>
+                    ('aguardando','confirmado','cancelado','expirado')),
+  asaas_cobranca_id text <span class="kw">UNIQUE</span>,
+  pix_copiacola     text,
+  criado_em         timestamptz <span class="kw">NOT NULL DEFAULT</span> now(),
+  pago_em           timestamptz
+);
+<span class="kw">CREATE INDEX</span> idx_pedido_lead   <span class="kw">ON</span> pedido (lead_id);
+<span class="kw">CREATE INDEX</span> idx_pedido_status <span class="kw">ON</span> pedido (status);
+
+<span class="c">-- Voucher: só nasce com pedido confirmado</span>
+<span class="kw">CREATE TABLE</span> voucher (
+  id        bigint <span class="kw">GENERATED ALWAYS AS IDENTITY PRIMARY KEY</span>,
+  pedido_id bigint <span class="kw">NOT NULL REFERENCES</span> pedido(id),
+  codigo    text <span class="kw">NOT NULL UNIQUE DEFAULT</span>
+            encode(gen_random_bytes(6),'hex'),
+  tipo      text <span class="kw">NOT NULL CHECK</span> (tipo <span class="kw">IN</span> ('entrada','pacote')),
+  validade  date,
+  status    text <span class="kw">NOT NULL DEFAULT</span> 'valido'
+            <span class="kw">CHECK</span> (status <span class="kw">IN</span> ('valido','usado','expirado')),
+  usado_em  timestamptz,
+  usado_por text   <span class="c">-- quem validou na portaria</span>
+);
+
+<span class="c">-- Reserva de espaço/evento (consultar_disponibilidade)</span>
+<span class="kw">CREATE TABLE</span> reserva (
+  id          bigint <span class="kw">GENERATED ALWAYS AS IDENTITY PRIMARY KEY</span>,
+  lead_id     bigint <span class="kw">NOT NULL REFERENCES</span> lead(id),
+  espaco      text <span class="kw">NOT NULL</span>,       <span class="c">-- casa_de_festas / area_reservada</span>
+  data        date <span class="kw">NOT NULL</span>,
+  qtd_pessoas int,
+  status      text <span class="kw">NOT NULL DEFAULT</span> 'pendente'
+              <span class="kw">CHECK</span> (status <span class="kw">IN</span> ('pendente','confirmada','cancelada')),
+  pedido_id   bigint <span class="kw">REFERENCES</span> pedido(id),   <span class="c">-- o sinal</span>
+  criado_em   timestamptz <span class="kw">NOT NULL DEFAULT</span> now()
+);
+<span class="c">-- Um espaço só pode ter UMA reserva confirmada por data</span>
+<span class="kw">CREATE UNIQUE INDEX</span> ux_reserva_confirmada
+  <span class="kw">ON</span> reserva (espaco, data) <span class="kw">WHERE</span> status = 'confirmada';
+
+<span class="c">-- Assinatura: gancho para o passaporte futuro</span>
+<span class="kw">CREATE TABLE</span> assinatura (
+  id                  bigint <span class="kw">GENERATED ALWAYS AS IDENTITY PRIMARY KEY</span>,
+  lead_id             bigint <span class="kw">NOT NULL REFERENCES</span> lead(id),
+  produto_id          bigint <span class="kw">NOT NULL REFERENCES</span> produto(id),
+  status              text <span class="kw">NOT NULL DEFAULT</span> 'ativa'
+                      <span class="kw">CHECK</span> (status <span class="kw">IN</span> ('ativa','suspensa','cancelada')),
+  asaas_assinatura_id text <span class="kw">UNIQUE</span>,
+  inicio              date <span class="kw">NOT NULL DEFAULT</span> current_date,
+  proxima_cobranca    date
+);
+
+<span class="c">-- ═══ CRM / ATENDIMENTO ══════════════════════════════════</span>
+
+<span class="c">-- Handoff para a caixa humana (escalar_humano)</span>
+<span class="kw">CREATE TABLE</span> atendimento (
+  id            bigint <span class="kw">GENERATED ALWAYS AS IDENTITY PRIMARY KEY</span>,
+  lead_id       bigint <span class="kw">NOT NULL REFERENCES</span> lead(id),
+  status        text <span class="kw">NOT NULL DEFAULT</span> 'bot'
+                <span class="kw">CHECK</span> (status <span class="kw">IN</span> ('bot','humano','encerrado')),
+  motivo        text,
+  resumo        text,
+  atribuido_a   text,
+  criado_em     timestamptz <span class="kw">NOT NULL DEFAULT</span> now(),
+  atualizado_em timestamptz <span class="kw">NOT NULL DEFAULT</span> now()
+);</pre>
+    </div>
+    <p class="muted" style="font-size:13.5px">Rascunho pro dev revisar. Antes de produção vale adicionar: <code>trigger</code> pra <code>atualizado_em</code>, e uma tabela de <code>evento_webhook</code> (log cru do Asaas) pra auditoria de pagamento.</p>
+  </section>
+
+  <footer>
+    Estância do Lago &middot; Schema do banco (rascunho v1) &middot; 06/08/2026<br>
+    Documento de trabalho — Up Digital. Ajustável a cada rodada de feedback.<br>
+    Relacionado: spec-ia-do-lago.html &middot; base-conhecimento-ia.html &middot; infraestrutura.html
+  </footer>
+</div>
