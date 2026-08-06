@@ -143,16 +143,16 @@
       <span><b>Cliente</b> Estância do Lago Ltda.</span>
       <span><b>CNPJ</b> 54.050.020/0001-04</span>
       <span><b>Local</b> Marabá/PA</span>
-      <span><b>Data</b> 04/08/2026</span>
-      <span><b>Rascunho</b> v1</span>
+      <span><b>Data</b> 05/08/2026</span>
+      <span><b>Rascunho</b> v2 — duas VPS</span>
     </div>
   </header>
 
   <section class="sec" style="border-top:none;margin-top:34px;padding-top:0">
     <h2>Como ler este documento</h2>
     <p class="lead">O que estou pedindo pra você avaliar</p>
-    <p>Este é o desenho de infraestrutura de um sistema sob medida para a <strong>Estância do Lago</strong>, um parque de day use à beira de lago em Marabá/PA (46 mil seguidores no Instagram, sem site, sem sistema de reserva, atendimento manual por WhatsApp aos fins de semana). A stack é <strong>self-hosted numa única VPS</strong>, com a IA usando <em>tool calling</em> contra um banco — nunca respondendo preço "de memória".</p>
-    <p class="muted">Quero seu olhar em três coisas: <strong>(1)</strong> o dimensionamento da máquina (uma KVM 4 dá conta de tudo isto?), <strong>(2)</strong> a escolha do canal de WhatsApp (Evolution API sobre a Cloud API oficial), e <strong>(3)</strong> o recorte do que vai ser desenvolvido. Os pontos abertos estão listados no final.</p>
+    <p>Este é o desenho de infraestrutura de um sistema sob medida para a <strong>Estância do Lago</strong>, um parque de day use à beira de lago em Marabá/PA (46 mil seguidores no Instagram, sem site, sem sistema de reserva, atendimento manual por WhatsApp aos fins de semana). A stack é <strong>self-hosted em duas VPS</strong> — uma para o site (Vitrine) e outra para a automação e a IA (Cérebro) — com a IA usando <em>tool calling</em> contra um banco, nunca respondendo preço "de memória".</p>
+    <p class="muted">Optamos por <strong>separar em duas máquinas</strong>, e não empilhar tudo numa só, para isolar dois mundos de risco oposto: o WordPress (maior superfície de ataque) fica longe da sessão de WhatsApp do cliente, da chave da Anthropic e do CRM com dados dos clientes. Quero seu olhar em três coisas: <strong>(1)</strong> o dimensionamento das duas VPS e a <em>linha de corte</em> entre elas, <strong>(2)</strong> a escolha do canal de WhatsApp (Evolution API sobre a Cloud API oficial), e <strong>(3)</strong> o recorte do que vai ser desenvolvido. Os pontos abertos estão listados no final.</p>
 
     <div class="phases">
       <div class="phase"><div class="n">FASE 1 &middot; urgente</div><h4>IA de atendimento + CRM</h4><p>WhatsApp e Instagram respondidos por IA (dúvidas, cardápio, reservas, locações), tudo gravado num CRM.</p></div>
@@ -164,40 +164,47 @@
 
   <section class="sec">
     <h2>Arquitetura de referência</h2>
-    <p class="lead">Tudo em uma VPS KVM 4, orquestrado por Docker</p>
-    <p>Uma máquina, cada serviço isolado num container; Postgres e Redis nunca expostos. A IA e o site leem a mesma fonte de verdade. Sem segunda máquina: a resiliência vem de backups offsite, snapshot e monitoramento.</p>
+    <p class="lead">Duas VPS — Cérebro (KVM 4) e Vitrine (KVM 2), orquestradas por Docker</p>
+    <p>Duas máquinas, cada serviço isolado num container; Postgres e Redis nunca expostos. O <strong>Cérebro</strong> (KVM 4) roda a automação, a IA e o CRM — é a fonte de verdade. A <strong>Vitrine</strong> (KVM 2) roda só o WordPress. A dependência é de <strong>mão única</strong>: o site chama a API do Cérebro (chat "IA do Lago" e formulário de eventos), mas o Cérebro não depende do site. Se o site cair, o WhatsApp e o Instagram continuam atendendo; se o Cérebro cair, o site fica no ar como vitrine estática.</p>
     <figure>
       <div class="infographic">
-<svg width="100%" viewBox="0 0 680 590" role="img"><title>Arquitetura da Estância do Lago em uma VPS Hostinger KVM 4</title><desc>Entradas por Meta APIs oficiais e por Cloudflare; uma VPS Hostinger KVM 4 rodando containers Docker (Caddy, Orquestrador de IA, Whisper, WordPress, Evolution API, PostgreSQL como fonte de verdade e CRM/Painel); serviços externos Anthropic e Gmail; e um plano anti-risco com backups offsite, snapshot e monitoramento.</desc><defs><marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="context-stroke" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
-<rect class="box" x="40" y="40" width="290" height="46" rx="8"/><text class="th" x="185" y="68" text-anchor="middle">Clientes no WhatsApp e Instagram</text>
-<rect class="box" x="350" y="40" width="290" height="46" rx="8"/><text class="th" x="495" y="68" text-anchor="middle">Visitantes do site (Brasil e mundo)</text>
-<g class="c-amber"><rect x="40" y="110" width="290" height="46" rx="8"/><text class="th" x="185" y="132" text-anchor="middle">Meta APIs oficiais</text><text class="ts" x="185" y="148" text-anchor="middle">WhatsApp Cloud + Instagram Graph</text></g>
-<rect class="box" x="350" y="110" width="290" height="46" rx="8"/><text class="th" x="495" y="132" text-anchor="middle">Cloudflare</text><text class="ts" x="495" y="148" text-anchor="middle">DNS &middot; Cache &middot; WAF</text>
-<line class="arr" x1="185" y1="86" x2="185" y2="109" marker-end="url(#arrow)"/>
-<line class="arr" x1="495" y1="86" x2="495" y2="109" marker-end="url(#arrow)"/>
-<line class="arr" x1="185" y1="156" x2="185" y2="179" marker-end="url(#arrow)"/>
-<line class="arr" x1="495" y1="156" x2="495" y2="179" marker-end="url(#arrow)"/>
-<rect class="box" x="40" y="180" width="600" height="212" rx="10"/><text class="th" x="52" y="202">VPS Hostinger &middot; KVM 4 — 4 vCPU / 16 GB &middot; Ubuntu 24.04 &middot; Docker</text>
-<g class="c-teal"><rect x="52" y="212" width="576" height="28" rx="6"/><text class="th" x="340" y="230" text-anchor="middle">Caddy — proxy reverso + HTTPS automático</text></g>
-<g class="c-teal"><rect x="52" y="252" width="180" height="48" rx="6"/><text class="th" x="142" y="274" text-anchor="middle">Orquestrador IA</text><text class="ts" x="142" y="290" text-anchor="middle">webhook + ferramentas</text></g>
-<g class="c-teal"><rect x="250" y="252" width="180" height="48" rx="6"/><text class="th" x="340" y="274" text-anchor="middle">Whisper</text><text class="ts" x="340" y="290" text-anchor="middle">transcrição de áudio</text></g>
-<g class="c-teal"><rect x="448" y="252" width="180" height="48" rx="6"/><text class="th" x="538" y="274" text-anchor="middle">WordPress</text><text class="ts" x="538" y="290" text-anchor="middle">site público</text></g>
-<g class="c-teal"><rect x="52" y="312" width="180" height="48" rx="6"/><text class="th" x="142" y="334" text-anchor="middle">Evolution API</text><text class="ts" x="142" y="350" text-anchor="middle">canal WhatsApp</text></g>
-<g class="c-teal"><rect x="250" y="312" width="180" height="48" rx="6"/><text class="th" x="340" y="334" text-anchor="middle">PostgreSQL</text><text class="ts" x="340" y="350" text-anchor="middle">fonte de verdade &middot; Redis</text></g>
-<g class="c-teal"><rect x="448" y="312" width="180" height="48" rx="6"/><text class="th" x="538" y="334" text-anchor="middle">CRM / Painel</text><text class="ts" x="538" y="350" text-anchor="middle">atendimento humano</text></g>
-<line class="arr" x1="185" y1="392" x2="185" y2="419" marker-end="url(#arrow)"/>
-<line class="arr" x1="495" y1="392" x2="495" y2="419" marker-end="url(#arrow)"/>
-<g class="c-amber"><rect x="40" y="420" width="290" height="48" rx="8"/><text class="th" x="185" y="442" text-anchor="middle">Anthropic — Claude Haiku 4.5</text><text class="ts" x="185" y="458" text-anchor="middle">cérebro da IA (tool calling)</text></g>
-<g class="c-amber"><rect x="350" y="420" width="290" height="48" rx="8"/><text class="th" x="495" y="442" text-anchor="middle">Gmail corporativo</text><text class="ts" x="495" y="458" text-anchor="middle">Google Meu Negócio + avisos</text></g>
-<text class="ts" x="40" y="494">Plano anti-risco — 1 KVM 4 (sem standby)</text>
-<rect class="box" x="40" y="502" width="190" height="44" rx="8"/><text class="th" x="135" y="521" text-anchor="middle">Backups offsite</text><text class="ts" x="135" y="536" text-anchor="middle">pg_dump + WAL</text>
-<rect class="box" x="245" y="502" width="185" height="44" rx="8"/><text class="th" x="337" y="521" text-anchor="middle">Snapshot Hostinger</text><text class="ts" x="337" y="536" text-anchor="middle">restauração testada</text>
-<rect class="box" x="445" y="502" width="195" height="44" rx="8"/><text class="th" x="542" y="521" text-anchor="middle">UptimeRobot</text><text class="ts" x="542" y="536" text-anchor="middle">alertas no celular</text>
-<g class="c-teal"><rect x="40" y="560" width="14" height="14" rx="3"/></g><text class="ts" x="60" y="571">na VPS (Docker)</text>
-<g class="c-amber"><rect x="215" y="560" width="14" height="14" rx="3"/></g><text class="ts" x="235" y="571">serviço externo</text>
+<svg width="100%" viewBox="0 0 680 648" role="img"><title>Arquitetura da Estância do Lago em duas VPS Hostinger — Cérebro (KVM 4) e Vitrine (KVM 2)</title><desc>Entradas por Meta APIs oficiais alimentam a VPS-B Cérebro (KVM 4) com Caddy, Orquestrador de IA, Whisper, Evolution API, Redis, PostgreSQL como fonte de verdade e CRM/Painel; entradas por Cloudflare alimentam a VPS-A Vitrine (KVM 2) com Caddy, WordPress e MariaDB. O site chama a API do Cérebro numa dependência de mão única. Serviços externos Anthropic e Gmail. Plano anti-risco com backups offsite, snapshot e monitoramento cobrindo as duas máquinas.</desc><defs><marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="context-stroke" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
+<rect class="box" x="40" y="30" width="280" height="46" rx="8"/><text class="th" x="180" y="58" text-anchor="middle">Clientes no WhatsApp e Instagram</text>
+<rect class="box" x="360" y="30" width="280" height="46" rx="8"/><text class="th" x="500" y="58" text-anchor="middle">Visitantes do site (Brasil e mundo)</text>
+<g class="c-amber"><rect x="40" y="100" width="280" height="48" rx="8"/><text class="th" x="180" y="122" text-anchor="middle">Meta APIs oficiais</text><text class="ts" x="180" y="138" text-anchor="middle">WhatsApp Cloud + Instagram Graph</text></g>
+<rect class="box" x="360" y="100" width="280" height="48" rx="8"/><text class="th" x="500" y="122" text-anchor="middle">Cloudflare</text><text class="ts" x="500" y="138" text-anchor="middle">DNS &middot; Cache &middot; WAF</text>
+<line class="arr" x1="180" y1="76" x2="180" y2="99" marker-end="url(#arrow)"/>
+<line class="arr" x1="500" y1="76" x2="500" y2="99" marker-end="url(#arrow)"/>
+<line class="arr" x1="180" y1="148" x2="180" y2="171" marker-end="url(#arrow)"/>
+<line class="arr" x1="500" y1="148" x2="500" y2="171" marker-end="url(#arrow)"/>
+<rect class="box" x="40" y="172" width="280" height="286" rx="10"/><text class="th" x="52" y="192">VPS-B &middot; Cérebro &middot; KVM 4</text><text class="ts" x="52" y="207">4 vCPU / 16 GB &middot; Ubuntu 24.04 &middot; Docker</text>
+<g class="c-teal"><rect x="52" y="216" width="256" height="26" rx="6"/><text class="th" x="180" y="233" text-anchor="middle">Caddy (api) — proxy + HTTPS</text></g>
+<g class="c-teal"><rect x="52" y="250" width="124" height="46" rx="6"/><text class="th" x="114" y="270" text-anchor="middle">Orquestrador IA</text><text class="ts" x="114" y="285" text-anchor="middle">webhook + tools</text></g>
+<g class="c-teal"><rect x="184" y="250" width="124" height="46" rx="6"/><text class="th" x="246" y="270" text-anchor="middle">Whisper</text><text class="ts" x="246" y="285" text-anchor="middle">transcrição</text></g>
+<g class="c-teal"><rect x="52" y="304" width="124" height="46" rx="6"/><text class="th" x="114" y="324" text-anchor="middle">Evolution API</text><text class="ts" x="114" y="339" text-anchor="middle">canal WhatsApp</text></g>
+<g class="c-teal"><rect x="184" y="304" width="124" height="46" rx="6"/><text class="th" x="246" y="324" text-anchor="middle">Redis</text><text class="ts" x="246" y="339" text-anchor="middle">filas &middot; sessão</text></g>
+<g class="c-teal"><rect x="52" y="358" width="256" height="42" rx="6"/><text class="th" x="180" y="376" text-anchor="middle">PostgreSQL</text><text class="ts" x="180" y="391" text-anchor="middle">fonte de verdade + CRM</text></g>
+<g class="c-teal"><rect x="52" y="408" width="256" height="42" rx="6"/><text class="th" x="180" y="426" text-anchor="middle">CRM / Painel</text><text class="ts" x="180" y="441" text-anchor="middle">atendimento humano</text></g>
+<rect class="box" x="360" y="172" width="280" height="286" rx="10"/><text class="th" x="372" y="192">VPS-A &middot; Vitrine &middot; KVM 2</text><text class="ts" x="372" y="207">2 vCPU / 8 GB &middot; Ubuntu 24.04 &middot; Docker</text>
+<g class="c-teal"><rect x="372" y="216" width="256" height="26" rx="6"/><text class="th" x="500" y="233" text-anchor="middle">Caddy (site) — proxy + HTTPS</text></g>
+<g class="c-teal"><rect x="372" y="250" width="256" height="46" rx="6"/><text class="th" x="500" y="270" text-anchor="middle">WordPress</text><text class="ts" x="500" y="285" text-anchor="middle">site público + landing</text></g>
+<g class="c-teal"><rect x="372" y="304" width="256" height="46" rx="6"/><text class="th" x="500" y="324" text-anchor="middle">MariaDB</text><text class="ts" x="500" y="339" text-anchor="middle">banco do WordPress</text></g>
+<g class="c-teal"><rect x="372" y="358" width="256" height="42" rx="6"/><text class="th" x="500" y="376" text-anchor="middle">Vitrine resiliente</text><text class="ts" x="500" y="391" text-anchor="middle">fica no ar sem o Cérebro</text></g>
+<line class="arr" x1="360" y1="429" x2="322" y2="429" stroke-dasharray="5 4" marker-end="url(#arrow)"/>
+<text class="ts" x="40" y="474">Mão única: o site chama a API do Cérebro; o Cérebro não depende do site.</text>
+<line class="arr" x1="180" y1="458" x2="180" y2="489" marker-end="url(#arrow)"/>
+<g class="c-amber"><rect x="40" y="490" width="280" height="48" rx="8"/><text class="th" x="180" y="512" text-anchor="middle">Anthropic — Claude Haiku 4.5</text><text class="ts" x="180" y="528" text-anchor="middle">cérebro da IA (tool calling)</text></g>
+<g class="c-amber"><rect x="360" y="490" width="280" height="48" rx="8"/><text class="th" x="500" y="512" text-anchor="middle">Gmail corporativo</text><text class="ts" x="500" y="528" text-anchor="middle">Google Meu Negócio + avisos</text></g>
+<text class="ts" x="40" y="564">Plano anti-risco — cobre as duas VPS</text>
+<rect class="box" x="40" y="572" width="190" height="44" rx="8"/><text class="th" x="135" y="591" text-anchor="middle">Backups offsite</text><text class="ts" x="135" y="606" text-anchor="middle">pg_dump + WAL</text>
+<rect class="box" x="245" y="572" width="185" height="44" rx="8"/><text class="th" x="337" y="591" text-anchor="middle">Snapshot Hostinger</text><text class="ts" x="337" y="606" text-anchor="middle">as duas máquinas</text>
+<rect class="box" x="445" y="572" width="195" height="44" rx="8"/><text class="th" x="542" y="591" text-anchor="middle">UptimeRobot</text><text class="ts" x="542" y="606" text-anchor="middle">site &middot; api &middot; app</text>
+<g class="c-teal"><rect x="40" y="630" width="14" height="14" rx="3"/></g><text class="ts" x="60" y="641">nas VPS (Docker)</text>
+<g class="c-amber"><rect x="188" y="630" width="14" height="14" rx="3"/></g><text class="ts" x="208" y="641">serviço externo</text>
+<line class="arr" x1="336" y1="637" x2="368" y2="637" stroke-dasharray="5 4"/><text class="ts" x="376" y="641">dependência de mão única</text>
 </svg>
       </div>
-      <figcaption>Topologia de referência — Estância do Lago, uma VPS KVM 4</figcaption>
+      <figcaption>Topologia de referência — Estância do Lago, duas VPS (Cérebro KVM 4 + Vitrine KVM 2)</figcaption>
     </figure>
   </section>
 
@@ -209,7 +216,8 @@
       <table>
         <thead><tr><th>Item</th><th>Provedor</th><th>Função</th><th>Status</th></tr></thead>
         <tbody>
-          <tr><td>VPS KVM 4</td><td>Hostinger</td><td>A máquina (4 vCPU / 16 GB)</td><td><span class="pill p-todo">A contratar</span></td></tr>
+          <tr><td>VPS-B · Cérebro (KVM 4)</td><td>Hostinger</td><td>Automação + IA + CRM (4 vCPU / 16 GB)</td><td><span class="pill p-todo">A contratar</span></td></tr>
+          <tr><td>VPS-A · Vitrine (KVM 2)</td><td>Hostinger</td><td>Site WordPress (2 vCPU / 8 GB)</td><td><span class="pill p-todo">A contratar</span></td></tr>
           <tr><td>estanciadolago.com</td><td>Registrador</td><td>Site + e-mail (canônico)</td><td><span class="pill p-done">Adquirido</span></td></tr>
           <tr><td>estanciadolagoeventos.com.br</td><td>Registrador</td><td>Redireciona p/ /eventos</td><td><span class="pill p-done">Adquirido</span></td></tr>
           <tr><td>Chave + créditos</td><td>Anthropic</td><td>Cérebro da IA</td><td><span class="pill p-done">Adquirido</span></td></tr>
@@ -225,15 +233,20 @@
 
   <section class="sec">
     <h2>B</h2>
-    <p class="lead">O que se instala na VPS</p>
-    <p class="muted">Peças prontas — não se desenvolve, se sobe (imagem pronta, configuração nossa).</p>
+    <p class="lead">O que se instala em cada VPS</p>
+    <p class="muted">Peças prontas — não se desenvolve, se sobe (imagem pronta, configuração nossa). Cada uma no seu box.</p>
+    <h3>VPS-B · Cérebro (KVM 4)</h3>
     <ul class="clean">
-      <li><strong>Caddy</strong> — proxy reverso + HTTPS automático</li>
+      <li><strong>Caddy</strong> — proxy reverso + HTTPS automático (subdomínios <code>api.</code> e <code>app.</code>)</li>
       <li><strong>PostgreSQL</strong> — fonte de verdade + dados do CRM</li>
       <li><strong>Redis</strong> — filas e sessão</li>
       <li><strong>Evolution API</strong> — canal do WhatsApp, rodando sobre a Cloud API oficial</li>
       <li><strong>Whisper</strong> (whisper.cpp) — transcrição dos áudios, em CPU</li>
-      <li><strong>WordPress + MariaDB</strong> — o site institucional</li>
+    </ul>
+    <h3>VPS-A · Vitrine (KVM 2)</h3>
+    <ul class="clean">
+      <li><strong>Caddy</strong> — proxy reverso + HTTPS automático (domínio do site)</li>
+      <li><strong>WordPress + MariaDB</strong> — o site institucional e a landing</li>
     </ul>
   </section>
 
@@ -257,7 +270,7 @@
     <h2>D</h2>
     <p class="lead">O que se configura</p>
     <ul class="clean">
-      <li><strong>DNS</strong> — registros dos dois domínios + subdomínios <code>app.</code> e <code>api.</code></li>
+      <li><strong>DNS</strong> — domínio do site apontando para a Vitrine; subdomínios <code>api.</code> e <code>app.</code> para o Cérebro</li>
       <li><strong>Segurança</strong> — <code>ufw</code>, <code>fail2ban</code>, SSH só por chave, root desabilitado, 2FA no painel, perfis de acesso</li>
       <li><strong>Backup</strong> — <code>pg_dump</code> diário/horário + WAL offsite, snapshot Hostinger, runbook de restauração testado</li>
       <li><strong>Monitoramento</strong> — UptimeRobot pingando site, <code>app.</code> e <code>api.</code></li>
@@ -272,7 +285,7 @@
       <table>
         <thead><tr><th>Etapa</th><th>O que se cria nela</th></tr></thead>
         <tbody>
-          <tr><td><strong>Infra base</strong></td><td>VPS + Docker + Postgres + Caddy + DNS + backup + segurança</td></tr>
+          <tr><td><strong>Infra base</strong></td><td>As duas VPS + Docker · Cérebro (Postgres + Caddy) e Vitrine (Caddy) + DNS + backup + segurança</td></tr>
           <tr><td><strong>Fase 1</strong></td><td>Modelo de dados + Orquestrador IA + CRM + WhatsApp oficial + Instagram direct</td></tr>
           <tr><td><strong>Fase 2</strong></td><td>Site WordPress + "IA do Lago" lendo a fonte de verdade</td></tr>
           <tr><td><strong>Fase 3</strong></td><td>Vincular ao Google Meu Negócio (resolver endereço fiscal antes)</td></tr>
@@ -286,17 +299,17 @@
     <h2>Pontos para você avaliar</h2>
     <p class="lead">Onde eu mais quero seu contraponto</p>
     <ul class="eval clean">
-      <li><b>Dimensionamento.</b> Uma KVM 4 (4 vCPU / 16 GB) rodando WordPress + Evolution + Whisper + Postgres + orquestrador ao mesmo tempo — folgado ou apertado? O volume é ~150–400 pessoas/fim de semana. Vale GPU pro Whisper ou CPU basta?</li>
+      <li><b>Dimensionamento e linha de corte.</b> Cérebro numa KVM 4 (Evolution + Whisper + Postgres + orquestrador) e Vitrine numa KVM 2 (só WordPress). O volume é ~150–400 pessoas/fim de semana. A linha de corte está no lugar certo — ou você moveria algo de box (ex.: Whisper)? A KVM 2 é folgada pro WordPress, e a KVM 4 aguenta o Cérebro sem GPU?</li>
       <li><b>Canal de WhatsApp.</b> O número é o <strong>principal</strong> do cliente (está no Google e em 2 anos de posts). Plano: Evolution API sobre a <strong>Cloud API oficial</strong> (não Baileys), migrando com o inbox pronto antes. Você vê risco de banimento ou de perda de sessão nesse desenho?</li>
       <li><b>Fonte de verdade.</b> Postgres dedicado como fonte única, WordPress e ferramentas da IA lendo dele. Preferível a manter no WP via REST?</li>
       <li><b>Escopo da IA.</b> "Capta e agenda": a IA registra o lead de reserva/evento e o humano fecha valor. Suficiente pra Fase 1, ou você já embutiria pagamento/sinal?</li>
       <li><b>Modelo.</b> Claude Haiku 4.5 como padrão do loop de atendimento, com escalonamento pra um modelo maior nos casos difíceis. Faz sentido pro custo/latência?</li>
-      <li><b>Resiliência.</b> Um único KVM 4, sem standby: baseline de backup + snapshot + runbook. Aceitável pra operação de fim de semana, ou você insistiria numa segunda máquina?</li>
+      <li><b>Resiliência.</b> Duas VPS já isolam os domínios de falha (site fora não derruba o atendimento). Sobre isso: backup (<code>pg_dump</code> + WAL offsite) + snapshot + runbook por máquina. Aceitável pra operação de fim de semana, ou você acrescentaria um standby quente pro Cérebro?</li>
     </ul>
   </section>
 
   <footer>
     Rascunho de infraestrutura &middot; Projeto Up Digital — Estância do Lago<br>
-    Preparado por Abrahão Neto &middot; 04/08/2026 &middot; documento de trabalho para avaliação técnica
+    Preparado por Abrahão Neto &middot; 05/08/2026 &middot; documento de trabalho para avaliação técnica
   </footer>
 </div>
